@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Models\ContentReport;
 use App\Models\Invitation;
+use App\Models\InvitationView;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
@@ -14,6 +15,9 @@ class InvitationController extends Controller
 {
     private const FILTERS = ['all', 'published', 'reported', 'taken_down'];
 
+    /** How the list can be ordered: newest first, or by how widely each invitation is being opened. */
+    public const SORTS = ['terbaru' => 'Terbaru', 'pengunjung' => 'Pengunjung terbanyak', 'kunjungan' => 'Kunjungan terbanyak', 'tercepat' => 'Paling cepat dilihat'];
+
     public function index(Request $request): View
     {
         $this->ensureAdmin($request);
@@ -21,6 +25,8 @@ class InvitationController extends Controller
         $filter = $request->string('filter')->toString();
         $filter = in_array($filter, self::FILTERS, true) ? $filter : 'all';
         $search = trim($request->string('q')->toString());
+        $sort = $request->string('urut')->toString();
+        $sort = array_key_exists($sort, self::SORTS) ? $sort : 'terbaru';
 
         $invitations = Invitation::query()
             ->withoutRetentionExemptions()
@@ -40,6 +46,15 @@ class InvitationController extends Controller
             ->with(['user:id,name,email', 'template:id,name', 'giftSetting:invitation_id,is_active'])
             ->withCount(['reports as open_reports_count' => fn ($query) => $query->where('status', 'open')])
             ->withSum(['weddingGifts as gift_paid_total' => fn ($query) => $query->where('transaction_status', 'paid')], 'gift_amount')
+            // Visitors are distinct addresses; visits count each address once a day, so reloading the page adds nothing.
+            ->withCount([
+                'views as visitors_count' => fn ($query) => InvitationView::onlyHuman($query)->select(DB::raw('count(distinct ip_address)')),
+                'views as visits_count' => fn ($query) => InvitationView::onlyHuman($query)->select(DB::raw('count(distinct ip_address, date(viewed_at))')),
+            ])
+            ->withMax(['views as last_viewed_at' => fn ($query) => InvitationView::onlyHuman($query)], 'viewed_at')
+            ->when($sort === 'pengunjung', fn ($query) => $query->orderByDesc('visitors_count'))
+            ->when($sort === 'kunjungan', fn ($query) => $query->orderByDesc('visits_count'))
+            ->when($sort === 'tercepat', fn ($query) => $query->orderByRaw('visitors_count / GREATEST(1, DATEDIFF(NOW(), COALESCE(published_at, created_at)) + 1) DESC'))
             ->latest()
             ->paginate(30)
             ->withQueryString();
@@ -48,6 +63,8 @@ class InvitationController extends Controller
             'invitations' => $invitations,
             'activeFilter' => $filter,
             'search' => $search,
+            'activeSort' => $sort,
+            'sorts' => self::SORTS,
             'takenDownCount' => Invitation::whereNotNull('taken_down_at')->count(),
         ]);
     }

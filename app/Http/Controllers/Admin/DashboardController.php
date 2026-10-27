@@ -10,6 +10,7 @@ use App\Models\InvitationView;
 use App\Models\User;
 use App\Models\WeddingGift;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 use Illuminate\View\View;
 
 class DashboardController extends Controller
@@ -54,6 +55,16 @@ class DashboardController extends Controller
                 ->get(),
             'latestUsers' => User::where('role', 'user')
                 ->latest()
+                ->limit(8)
+                ->get(),
+            'templateVisits' => InvitationView::onlyHuman(DB::table('invitation_views'), 'invitation_views.user_agent')
+                ->join('invitations', 'invitations.id', '=', 'invitation_views.invitation_id')
+                ->join('invitation_templates', 'invitation_templates.id', '=', 'invitations.template_id')
+                ->where('invitations.slug', 'not like', 'preview-%')
+                ->where('invitations.slug', 'not like', 'demo-%')
+                ->groupBy('invitation_templates.id', 'invitation_templates.name', 'invitation_templates.is_premium')
+                ->selectRaw('invitation_templates.name, invitation_templates.is_premium, count(distinct invitations.id) as invitations, count(distinct invitation_views.invitation_id, invitation_views.ip_address) as visitors')
+                ->orderByDesc('visitors')
                 ->limit(8)
                 ->get(),
             'popularTemplates' => InvitationTemplate::orderByDesc('usage_count')

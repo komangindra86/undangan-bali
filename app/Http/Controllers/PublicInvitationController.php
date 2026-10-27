@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Invitation;
 use App\Models\InvitationTemplate;
+use App\Models\InvitationView;
 use App\Models\WeddingGiftSetting;
 use App\Services\GiftPayoutService;
 use App\Support\GiftFee;
@@ -28,7 +29,8 @@ class PublicInvitationController extends Controller
             if (! $request->user('web')?->isAdmin()) {
                 return response()->view('invitations.unavailable', status: 410);
             }
-        } else {
+        } elseif (! $request->user('web')?->isAdmin() && ! InvitationView::looksAutomated($request->userAgent())) {
+            // Only guests count: an admin checking the page, link previews and crawlers are left out.
             $invitation->views()->create([
                 'ip_address' => $request->ip(),
                 'user_agent' => $request->userAgent(),

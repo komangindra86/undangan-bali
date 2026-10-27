@@ -24,18 +24,29 @@
         <section class="bg-stone-900 border border-stone-800 rounded-3xl p-4 md:p-5 mb-6 flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
             <form method="GET" action="{{ route('admin.invitations.index') }}" class="flex flex-1 gap-2 max-w-xl">
                 <input type="hidden" name="filter" value="{{ $activeFilter }}">
+                <input type="hidden" name="urut" value="{{ $activeSort }}">
                 <input name="q" value="{{ $search }}" placeholder="Cari nama, link, tempat, atau email pemilik" class="flex-1 bg-stone-950 border border-stone-700 rounded-xl px-3 py-3 text-stone-100">
                 <button class="bg-amber-400 text-stone-950 font-semibold rounded-xl px-4 py-3 hover:bg-amber-300">Cari</button>
             </form>
             <nav class="flex flex-wrap gap-2 text-sm">
                 @foreach (['all' => 'Semua', 'published' => 'Tayang', 'reported' => 'Dilaporkan', 'taken_down' => 'Diturunkan ('.$takenDownCount.')'] as $value => $label)
                     <a
-                        href="{{ route('admin.invitations.index', array_filter(['filter' => $value, 'q' => $search])) }}"
+                        href="{{ route('admin.invitations.index', array_filter(['filter' => $value, 'q' => $search, 'urut' => $activeSort])) }}"
                         class="rounded-full border px-4 py-2 {{ $activeFilter === $value ? 'border-amber-400 bg-amber-400 text-stone-950 font-semibold' : 'border-stone-700 text-stone-300 hover:border-amber-400' }}"
                     >{{ $label }}</a>
                 @endforeach
             </nav>
         </section>
+
+        <nav class="flex flex-wrap items-center gap-2 text-sm mb-6" aria-label="Urutkan">
+            <span class="text-stone-500 mr-1">Urutkan:</span>
+            @foreach ($sorts as $value => $label)
+                <a
+                    href="{{ route('admin.invitations.index', array_filter(['filter' => $activeFilter, 'q' => $search, 'urut' => $value])) }}"
+                    class="rounded-full border px-4 py-2 {{ $activeSort === $value ? 'border-amber-400 bg-amber-400 text-stone-950 font-semibold' : 'border-stone-700 text-stone-300 hover:border-amber-400' }}"
+                >{{ $label }}</a>
+            @endforeach
+        </nav>
 
         <section class="space-y-5">
             @forelse ($invitations as $invitation)
@@ -78,6 +89,22 @@
                                 <a href="{{ $invitation->public_url }}" target="_blank" rel="noopener" class="text-amber-300 hover:underline">Buka undangan</a>
                                 <p class="text-stone-500 text-xs mt-1 break-all">{{ $invitation->slug }}</p>
                             @endif
+                            @php
+                                $since = $invitation->published_at ?? $invitation->created_at;
+                                $days = max(1, (int) $since?->copy()->startOfDay()->diffInDays(now()->startOfDay()) + 1);
+                            @endphp
+                            <p class="text-stone-200 mt-2">
+                                <span class="text-amber-200 font-semibold">{{ number_format($invitation->visitors_count) }}</span> pengunjung
+                                <span class="text-stone-600 mx-1">·</span>
+                                {{ number_format($invitation->visits_count) }} kunjungan
+                            </p>
+                            <p class="text-stone-500 text-xs mt-1">
+                                @if ($invitation->visitors_count)
+                                    ± {{ number_format($invitation->visitors_count / $days, 1, ',', '.') }} pengunjung/hari · terakhir {{ \Illuminate\Support\Carbon::parse($invitation->last_viewed_at)->format('d/m/Y H:i') }}
+                                @else
+                                    Belum dibuka tamu
+                                @endif
+                            </p>
                             <p class="text-stone-400 mt-2">
                                 Gift {{ $invitation->giftSetting?->is_active ? 'aktif' : 'tidak aktif' }}
                                 @if ($invitation->gift_paid_total)

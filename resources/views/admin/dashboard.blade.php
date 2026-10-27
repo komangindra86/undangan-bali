@@ -176,6 +176,27 @@
             </article>
         </section>
 
+        <section class="bg-stone-900 border border-stone-800 rounded-3xl p-5 mt-6">
+            <div class="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+                <div>
+                    <h2 class="font-serif text-xl">Kunjungan per template</h2>
+                    <p class="text-stone-500 text-sm mt-1">Pengunjung berbeda pada undangan yang memakai tiap template, tanpa pratinjau link dan bot.</p>
+                </div>
+                <a href="{{ route('admin.invitations.index', ['urut' => 'pengunjung']) }}" class="text-amber-300 text-sm">Undangan paling banyak dilihat</a>
+            </div>
+            <div class="mt-4 grid sm:grid-cols-2 xl:grid-cols-4 gap-3">
+                @forelse ($templateVisits as $row)
+                    <div class="rounded-2xl bg-stone-950 border border-stone-800 p-4">
+                        <p class="font-semibold">{{ $row->name }}@if ($row->is_premium) <span class="text-amber-300 text-xs">premium</span>@endif</p>
+                        <p class="text-amber-300 font-serif text-2xl mt-1">{{ number_format($row->visitors) }}</p>
+                        <p class="text-stone-500 text-xs">pengunjung dari {{ $row->invitations }} undangan</p>
+                    </div>
+                @empty
+                    <p class="text-stone-500 text-sm">Belum ada kunjungan tamu.</p>
+                @endforelse
+            </div>
+        </section>
+
         <section class="grid xl:grid-cols-2 gap-5 mt-6">
             <article class="bg-stone-900 border border-stone-800 rounded-3xl p-5">
                 <h2 class="font-serif text-xl">Template populer</h2>
