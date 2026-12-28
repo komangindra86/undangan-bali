@@ -197,6 +197,32 @@
             </div>
         </section>
 
+        <section class="bg-stone-900 border border-stone-800 rounded-3xl p-5 mt-6">
+            <h2 class="font-serif text-xl">Website 30 hari terakhir</h2>
+            <p class="text-stone-500 text-sm mt-1">Berapa kali halaman dibuka dan tombolnya diklik. Bot dan admin tidak dihitung.</p>
+            @if ($siteVisits->isEmpty())
+                <p class="text-stone-500 text-sm mt-4">Belum ada kunjungan tercatat.</p>
+            @else
+                <div class="overflow-x-auto mt-4">
+                    <table class="w-full text-sm">
+                        <thead class="text-stone-500 text-left">
+                            <tr><th class="py-2 pr-4 font-medium">Halaman</th><th class="py-2 pr-4 font-medium text-right">Dibuka</th><th class="py-2 pr-4 font-medium text-right">Lihat contoh</th><th class="py-2 pr-4 font-medium text-right">Ke Google Play</th><th class="py-2 font-medium text-right">Ke WhatsApp</th></tr>
+                        </thead>
+                        <tbody>
+                            @foreach ($siteVisits as $page => $actions)
+                                <tr class="border-t border-stone-800">
+                                    <td class="py-2 pr-4">{{ config('upacara')[$page]['name'] ?? ['beranda' => 'Beranda', 'template' => 'Semua template'][$page] ?? $page }}</td>
+                                    @foreach (['lihat', 'contoh', 'aplikasi', 'whatsapp'] as $action)
+                                        <td class="py-2 pr-4 last:pr-0 text-right tabular-nums">{{ number_format($actions->get($action, 0), 0, ',', '.') }}</td>
+                                    @endforeach
+                                </tr>
+                            @endforeach
+                        </tbody>
+                    </table>
+                </div>
+            @endif
+        </section>
+
         <section class="grid xl:grid-cols-2 gap-5 mt-6">
             <article class="bg-stone-900 border border-stone-800 rounded-3xl p-5">
                 <h2 class="font-serif text-xl">Template populer</h2>

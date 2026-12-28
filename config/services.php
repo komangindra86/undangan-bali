@@ -79,6 +79,8 @@ return [
 
     'custom_invitation' => [
         'whatsapp_number' => env('CUSTOM_INVITATION_WHATSAPP'),
+        // The "mulai" price shown on the public site for orders made by us.
+        'price_from' => (int) env('CUSTOM_INVITATION_PRICE_FROM', 150000),
     ],
 
 ];

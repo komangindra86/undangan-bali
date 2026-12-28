@@ -7,6 +7,7 @@ use App\Models\GiftPayoutRequest;
 use App\Models\Invitation;
 use App\Models\InvitationTemplate;
 use App\Models\InvitationView;
+use App\Models\SiteEvent;
 use App\Models\User;
 use App\Models\WeddingGift;
 use Illuminate\Http\Request;
@@ -67,6 +68,7 @@ class DashboardController extends Controller
                 ->orderByDesc('visitors')
                 ->limit(8)
                 ->get(),
+            'siteVisits' => SiteEvent::perPage(today()->subDays(29)),
             'popularTemplates' => InvitationTemplate::orderByDesc('usage_count')
                 ->limit(6)
                 ->get(),

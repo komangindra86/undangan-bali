@@ -14,11 +14,14 @@ use App\Http\Controllers\Admin\WeddingGiftController as AdminWeddingGiftControll
 use App\Http\Controllers\GoogleMobileOAuthController;
 use App\Http\Controllers\PublicInvitationController;
 use App\Http\Controllers\PublicReportController;
+use App\Http\Controllers\SiteController;
 use Illuminate\Support\Facades\Route;
 
-Route::get('/', function () {
-    return view('landing');
-});
+Route::get('/', [SiteController::class, 'landing'])->name('landing');
+Route::get('/template', [SiteController::class, 'catalogue'])->name('site.catalogue');
+Route::get('/undangan/{page}', [SiteController::class, 'ceremony'])->name('site.ceremony');
+Route::get('/sitemap.xml', [SiteController::class, 'sitemap'])->name('site.sitemap');
+Route::post('/kunjungan', [SiteController::class, 'event'])->middleware('throttle:60,1')->name('site.event');
 
 Route::view('/privacy-policy', 'privacy-policy')->name('privacy-policy');
 Route::view('/terms-of-service', 'terms-of-service')->name('terms-of-service');
