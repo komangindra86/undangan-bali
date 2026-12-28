@@ -33,11 +33,11 @@ Hasil kompresi berjumlah 40 file sekitar 34 MiB, turun lebih dari 50% dari maste
 ## Deploy backend
 
 ```bash
-php8.2 artisan migrate --force
-php8.2 artisan db:seed --class='Database\Seeders\PixabayMusicSeeder' --force
-php8.2 artisan storage:link --force
-php8.2 artisan optimize:clear
-php8.2 artisan optimize
+php8.4 artisan migrate --force
+php8.4 artisan db:seed --class='Database\Seeders\PixabayMusicSeeder' --force
+php8.4 artisan storage:link --force
+php8.4 artisan optimize:clear
+php8.4 artisan optimize
 ```
 
 Seeder memeriksa keberadaan serta ukuran audio, menulis bukti hash privat, dan mempertahankan lagu yang
@@ -56,8 +56,8 @@ Respons tetap publik dan hanya berisi lagu aktif yang memiliki metadata lisensi,
 ## Validasi
 
 ```bash
-php8.2 artisan test
-php8.2 vendor/bin/pint --test
+php8.4 artisan test
+php8.4 vendor/bin/pint --test
 cd mobile
 npm test --if-present
 node tests/birthday-flow.test.cjs

@@ -4,7 +4,7 @@ Backend Laravel untuk aplikasi pembuat undangan pernikahan Bali, ulang tahun, da
 
 ## Stack
 
-- PHP 8.2
+- PHP 8.2 atau lebih baru (server produksi memakai PHP 8.4)
 - Laravel 12 + Laravel Sanctum
 - MySQL 8
 - Blade + Tailwind CDN untuk template publik MVP
