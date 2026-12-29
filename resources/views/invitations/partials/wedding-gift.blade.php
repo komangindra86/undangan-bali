@@ -11,6 +11,8 @@
     .wg-card { background: #fffdf8; border-radius: 26px; box-shadow: 0 16px 46px #00000018; color: #392d22; padding: 32px 22px; text-align: left; }
     .wg-label { color: #ae8752; font: 700 11px Arial, sans-serif; letter-spacing: .35em; margin: 0 0 12px; text-align: center; text-transform: uppercase; }
     .wg-title { color: #392d22; font: 32px Georgia, serif; margin: 0 0 10px; text-align: center; }
+    /* The card is always light, so a design's own heading colour must not reach its title. */
+    .wg-section .wg-card .wg-title { color: #392d22; }
     .wg-note { color: #74685b; font: 14px/1.65 Arial, sans-serif; margin: 0 auto 26px; max-width: 390px; text-align: center; }
     .wg-receiver { background: #f8f0df; border-radius: 14px; color: #594936; font: 14px/1.55 Arial, sans-serif; margin-bottom: 25px; padding: 14px; text-align: center; }
     .wg-field { display: block; margin-bottom: 15px; }
