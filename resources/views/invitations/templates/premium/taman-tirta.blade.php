@@ -31,6 +31,13 @@
             --mote: #f6e7b4;
             --pm-accent: #a9c4b3;
             --pm-accent-ink: #2f5546;
+            --rv-accent: #2f5546;
+            --rv-soft: #e4f0ea;
+            --rv-line: #cfe0d7;
+            --rv-ink: #2b3a33;
+            --rv-muted: #56675e;
+            --rv-display: Marcellus, Georgia, serif;
+            --rv-body: Inter, system-ui, sans-serif;
             --tt-display: Marcellus, Georgia, serif;
             --tt-script: 'Great Vibes', 'Brush Script MT', cursive;
         }
@@ -301,6 +308,7 @@
             </section>
         @endif
 
+        @include('invitations.partials.rsvp')
         @if (($isPreview || $invitation->giftSetting?->is_active) && $invitation->giftSetting)
             <div data-reveal>
                 @include('invitations.partials.wedding-gift')

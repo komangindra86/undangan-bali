@@ -37,7 +37,7 @@
     @include('invitations.partials.link-preview')
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz@6..96&family=Italiana&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz@6..96&family=Italiana&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
     @include('invitations.templates.premium.parts.base')
     <style>
         :root {
@@ -149,6 +149,9 @@
         .ss-columns > div:first-child img:nth-child(even), .ss-columns > div:last-child img:nth-child(odd) { aspect-ratio: 4 / 5; }
         .ss-columns.is-single { grid-template-columns: 1fr; }
 
+        .ss-rsvp { --rv-accent: #e0ab72; --rv-body: Jost, system-ui, sans-serif; --rv-card: rgba(44, 28, 28, .78); --rv-display: Italiana, 'Gilda Display', Georgia, serif; --rv-field: rgba(23, 16, 15, .55); --rv-ink: #f5ead8; --rv-line: rgba(224, 171, 114, .36); --rv-muted: #d8c8b3; --rv-on-accent: #24150f; --rv-radius: 4px; --rv-radius-small: 3px; --rv-soft: rgba(224, 171, 114, .16); }
+        .ss-rsvp .rv-wishes h3 span { font-family: var(--ss-figure); }
+        .ss-rsvp .rv { padding: 30px 20px 10px 34px; }
         .ss-gift .wg-section { padding: 40px 20px 70px 34px; }
         .ss-gift .wg-card { border-radius: 4px; }
 
@@ -320,6 +323,12 @@
                     @endforeach
                 </div>
             </section>
+        @endif
+
+        @if ($invitation->showsRsvp($isPreview))
+            <div class="ss-rsvp" data-scene="{{ $event }}" data-at=".6" data-dim=".88">
+                @include('invitations.partials.rsvp')
+            </div>
         @endif
 
         @if (($isPreview || $invitation->giftSetting?->is_active) && $invitation->giftSetting)

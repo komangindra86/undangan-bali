@@ -282,6 +282,7 @@
             </section>
         @endif
 
+        @include('invitations.partials.rsvp')
         @if (($isPreview || $invitation->giftSetting?->is_active) && $invitation->giftSetting)
             <div data-reveal>
                 @include('invitations.partials.wedding-gift')

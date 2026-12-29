@@ -11,7 +11,7 @@
         <a href="{{ url('/') }}" class="text-sm text-amber-200 underline underline-offset-4">Kembali ke beranda</a>
         <p class="mt-8 text-xs uppercase tracking-[0.32em] text-amber-300">Privacy Policy</p>
         <h1 class="mt-4 font-serif text-4xl leading-tight md:text-5xl">Kebijakan Privasi Undangan Bali Santih</h1>
-        <p class="mt-4 text-stone-300">Terakhir diperbarui: 31 Agustus 2026</p>
+        <p class="mt-4 text-stone-300">Terakhir diperbarui: 29 Desember 2026</p>
         <a href="#penghapusan-akun" class="mt-6 inline-block rounded-xl border border-amber-200/40 px-4 py-3 text-amber-200 underline underline-offset-4">Minta penghapusan akun atau data</a>
 
         <section class="mt-10 space-y-6 text-stone-200 leading-7">
@@ -30,6 +30,7 @@
                     <li>Data Moment dan interaksi: caption, komentar, reaksi suka/love, serta nama dan nomor WhatsApp yang Anda kirim saat meminta undangan.</li>
                     <li>Data Wedding Gift atau Kado Digital yang diatur pemilik: status aktif, nama penerima, catatan penerima, minimum gift, dan preferensi ucapan.</li>
                     <li>Data gift dari tamu pada halaman web undangan: nama tamu, nomor HP opsional, nominal gift, biaya layanan, total bayar, ucapan opsional, order ID, status transaksi, dan respons penyedia pembayaran iPaymu, Xendit, atau Midtrans sesuai layanan yang digunakan.</li>
+                    <li>Data konfirmasi kehadiran dari tamu pada undangan yang menyediakannya: nama, kehadiran, jumlah orang, dan ucapan opsional. Nama dan ucapan tampil di halaman undangan; kehadiran dan jumlah orang hanya dapat dilihat pemilik undangan dan admin, kecuali tanda "Hadir" di samping ucapan. Pemilik undangan dapat menyembunyikan atau menghapusnya.</li>
                     <li>Data pencairan: nama bank, nomor rekening, nama pemilik rekening, nominal pencairan, status, dan referensi transfer manual admin.</li>
                     <li>Data teknis: alamat IP, user agent, waktu akses, log server, dan jumlah view undangan publik.</li>
                     <li>Data notifikasi perangkat: token Firebase Cloud Messaging (FCM), platform, nama perangkat jika tersedia, versi aplikasi, dan waktu perangkat terakhir terdaftar untuk pengiriman notifikasi.</li>

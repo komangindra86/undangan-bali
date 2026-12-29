@@ -72,7 +72,7 @@ class Invitation extends Model
     protected $appends = ['public_url'];
 
     // The admin's takedown note is internal; the owner only learns that the invitation was taken down.
-    protected $hidden = ['takedown_note', 'order_details', 'monitor_token'];
+    protected $hidden = ['takedown_note', 'order_details', 'monitor_token', 'rsvp_enabled'];
 
     protected $fillable = [
         'invitation_type',
@@ -146,6 +146,7 @@ class Invitation extends Model
             'feed_blocked_at' => 'datetime',
             'owner_deleted_at' => 'datetime',
             'order_details' => 'array',
+            'rsvp_enabled' => 'boolean',
             'music_rights_accepted_at' => 'datetime',
             'latitude' => 'decimal:7',
             'longitude' => 'decimal:7',
@@ -462,6 +463,7 @@ class Invitation extends Model
         $this->comments()->delete();
         $this->reactions()->delete();
         $this->invitationRequests()->delete();
+        $this->rsvps()->delete();
         $this->forceFill([
             ...array_fill_keys(self::PHOTO_COLUMNS, null),
             'gallery_photos' => null,
@@ -563,6 +565,36 @@ class Invitation extends Model
     public function comments()
     {
         return $this->hasMany(InvitationComment::class);
+    }
+
+    public function rsvps()
+    {
+        return $this->hasMany(InvitationRsvp::class);
+    }
+
+    /** Guests can answer on this page. Only custom orders have it, so among the samples only the premium designs show it. */
+    public function showsRsvp(bool $isPreview = false): bool
+    {
+        return $isPreview ? (bool) $this->template?->is_premium : $this->rsvp_enabled && $this->status === 'published';
+    }
+
+    /** Answers are taken until the day of the event has passed in Bali; the wishes stay readable after that. */
+    public function acceptsRsvp(): bool
+    {
+        return $this->event_date?->toDateString() >= now('Asia/Makassar')->toDateString();
+    }
+
+    /** A page of wishes for the guests: the "page" of the request, ten at a time. */
+    public function rsvpWishes(): array
+    {
+        $wishes = $this->rsvps()->readable()->paginate(10);
+
+        return [
+            'data' => collect($wishes->items())->map->forGuests()->all(),
+            'total' => $wishes->total(),
+            'page' => $wishes->currentPage(),
+            'more' => $wishes->hasMorePages(),
+        ];
     }
 
     public function socialNotifications()

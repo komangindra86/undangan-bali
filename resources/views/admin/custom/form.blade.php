@@ -61,13 +61,13 @@
         @if ($live)
             <section class="{{ $card }} border-emerald-700/50">
                 <h2 class="font-serif text-xl">Link untuk pelanggan</h2>
-                <p class="text-stone-400 text-sm mt-1">Link undangan, halaman bagikan tempat pelanggan menulis nama tamu, dan halaman untuk memantau tanda kasih yang masuk.</p>
+                <p class="text-stone-400 text-sm mt-1">Link undangan, halaman bagikan tempat pelanggan menulis nama tamu, dan halaman untuk memantau jawaban tamu dan tanda kasih yang masuk.</p>
                 <label class="{{ $label }} mt-4">Link undangan</label>
                 <input readonly value="{{ $invitation->public_url }}" onclick="this.select()" class="{{ $field }} text-sm">
                 <label class="{{ $label }} mt-4">Halaman bagikan (isi nama tamu)</label>
                 <input readonly value="{{ route('invitations.share', $invitation->slug) }}" onclick="this.select()" class="{{ $field }} text-sm">
                 @if ($invitation->monitor_token)
-                    <label class="{{ $label }} mt-4">Pantau tanda kasih (hanya untuk pelanggan, jangan disebar)</label>
+                    <label class="{{ $label }} mt-4">Pantau tamu dan tanda kasih (hanya untuk pelanggan, jangan disebar)</label>
                     <input readonly value="{{ route('gifts.monitor', $invitation->monitor_token) }}" onclick="this.select()" class="{{ $field }} text-sm">
                 @endif
             </section>
@@ -241,6 +241,19 @@
                         <textarea name="story[{{ $index }}][body]" maxlength="600" rows="2" placeholder="Cerita singkat" aria-label="Cerita {{ $index + 1 }}" class="{{ $field }} sm:col-span-2">{{ $story[$index]['body'] ?? '' }}</textarea>
                     </div>
                 @endfor
+            </section>
+
+            <section class="{{ $card }}">
+                <h2 class="font-serif text-xl">Konfirmasi kehadiran (RSVP)</h2>
+                <p class="text-stone-400 text-sm mt-1">Tamu mengisi hadir atau tidak, jumlah orang, dan ucapan. Ucapan langsung tampil di undangan. Pelanggan melihat rekapnya, menyembunyikan ucapan, dan mengunduh daftar tamu dari link pantau.</p>
+                <label class="flex items-center gap-3 mt-4">
+                    <input type="hidden" name="rsvp_enabled" value="0">
+                    <input type="checkbox" name="rsvp_enabled" value="1" @checked(old('rsvp_enabled', $invitation->exists ? $invitation->rsvp_enabled : true)) class="h-5 w-5">
+                    <span>Aktifkan konfirmasi kehadiran di undangan ini</span>
+                </label>
+                @if ($rsvpCount ?? 0)
+                    <p class="text-stone-400 text-sm mt-3">{{ $rsvpCount }} tamu sudah menjawab. Bila dimatikan, jawabannya tetap tersimpan.</p>
+                @endif
             </section>
 
             <section class="{{ $card }}">

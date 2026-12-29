@@ -61,8 +61,8 @@ class PublicInvitationController extends Controller
     }
 
     /**
-     * Where the customer of a made-to-order invitation watches the gifts coming in. They have no account, so the
-     * page is reached by a private link that only the admin hands over.
+     * Where the customer of a made-to-order invitation watches the guests' answers and the gifts coming in. They have
+     * no account, so the page is reached by a private link that only the admin hands over.
      */
     public function giftMonitor(string $token): View
     {
@@ -71,6 +71,8 @@ class PublicInvitationController extends Controller
 
         return view('gifts.monitor', [
             'invitation' => $invitation,
+            'answers' => $invitation->rsvps()->latest()->latest('id')->get(),
+            'showsGifts' => $gifts->isNotEmpty() || (bool) $invitation->giftSetting?->is_active,
             'gifts' => $gifts,
             'total' => (int) $gifts->sum('gift_amount'),
             'summary' => app(GiftPayoutService::class)->summary($invitation),

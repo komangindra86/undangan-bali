@@ -14,6 +14,7 @@ use App\Http\Controllers\Admin\WeddingGiftController as AdminWeddingGiftControll
 use App\Http\Controllers\GoogleMobileOAuthController;
 use App\Http\Controllers\PublicInvitationController;
 use App\Http\Controllers\PublicReportController;
+use App\Http\Controllers\RsvpMonitorController;
 use App\Http\Controllers\SiteController;
 use Illuminate\Support\Facades\Route;
 
@@ -50,6 +51,11 @@ Route::post('/u/{slug}/lapor', [PublicReportController::class, 'store'])
 Route::get('/pantau/{token}', [PublicInvitationController::class, 'giftMonitor'])
     ->middleware('throttle:30,1')
     ->name('gifts.monitor');
+Route::middleware('throttle:rsvp-monitor')->prefix('/pantau/{token}/tamu')->group(function () {
+    Route::get('/unduh', [RsvpMonitorController::class, 'export'])->name('rsvp.export');
+    Route::put('/{rsvp}', [RsvpMonitorController::class, 'toggle'])->whereNumber('rsvp')->name('rsvp.toggle');
+    Route::delete('/{rsvp}', [RsvpMonitorController::class, 'destroy'])->whereNumber('rsvp')->name('rsvp.destroy');
+});
 
 Route::get('/gift/{slug}', [PublicInvitationController::class, 'gift'])
     ->name('gifts.public');

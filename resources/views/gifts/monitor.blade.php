@@ -9,7 +9,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="robots" content="noindex, nofollow">
     <meta name="referrer" content="no-referrer">
-    <title>Tanda Kasih Masuk - {{ $invitation->display_name }}</title>
+    <title>Pantau Undangan - {{ $invitation->display_name }}</title>
     <style>
         * { box-sizing: border-box; }
         body { background: #150f0b; color: #f7ead2; font-family: Arial, sans-serif; margin: 0; min-height: 100vh; padding: 24px 16px 48px; }
@@ -34,14 +34,26 @@
         .transfer img { border: 1px solid #4a382a; border-radius: 12px; height: 56px; object-fit: cover; width: 56px; }
         .detail { color: #a2927a; font-size: 12px; line-height: 1.6; margin: 4px 0 0; }
         .button { background: #d5a75e; border-radius: 999px; color: #1b120c; display: inline-block; font-size: 14px; font-weight: 700; margin: 14px 0 0; padding: 12px 22px; text-decoration: none; }
+        .button + ul { margin-top: 18px; }
+        .actions { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 0; }
+        .actions button { background: none; border: 1px solid #5d4733; border-radius: 999px; color: #d8c2a0; cursor: pointer; font: inherit; font-size: 13px; min-height: 40px; padding: 8px 14px; }
+        section { margin: 0 0 34px; }
         @media (max-width: 360px) { .summary { grid-template-columns: 1fr; } }
     </style>
 </head>
 <body>
     <main class="card">
-        <p class="label">Tanda Kasih Masuk</p>
+        <p class="label">Pantau Undangan</p>
         <h1>{{ $invitation->display_name }}</h1>
-        <p>Daftar tanda kasih dari tamu yang pembayarannya sudah berhasil. Muat ulang halaman ini untuk melihat yang terbaru.</p>
+        <p>Muat ulang halaman ini untuk melihat yang terbaru.</p>
+
+        @if ($invitation->rsvp_enabled || $answers->isNotEmpty())
+            @include('gifts.monitor-guests')
+        @endif
+
+        @if ($showsGifts)
+        <h2>Tanda kasih masuk</h2>
+        <p>Daftar tanda kasih dari tamu yang pembayarannya sudah berhasil.</p>
 
         <div class="summary">
             <div><span>Total diterima</span><strong>{{ $rupiah($total) }}</strong></div>
@@ -88,9 +100,11 @@
             </ul>
         @endif
 
+        <p class="detail">Dana diteruskan oleh admin Undangan Bali Santih ke rekening yang Anda berikan saat memesan.</p>
+        @endif
+
         <p class="note">
-            Dana diteruskan oleh admin Undangan Bali Santih ke rekening yang Anda berikan saat memesan.
-            Simpan link halaman ini untuk Anda sendiri; siapa pun yang memilikinya dapat melihat daftar ini.
+            Simpan link halaman ini untuk Anda sendiri; siapa pun yang memilikinya dapat melihat dan mengubah daftar ini.
         </p>
         @if ($whatsapp)
             <a class="button" href="https://wa.me/{{ $whatsapp }}" target="_blank" rel="noopener">Hubungi admin via WhatsApp</a>

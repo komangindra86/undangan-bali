@@ -66,6 +66,7 @@ class CustomInvitationController extends Controller
         $this->ensureCustomOrder($request, $invitation);
 
         return $this->form($invitation->load(['giftSetting', 'moments' => fn ($query) => $query->oldest('occurred_at')->oldest('id')]), [
+            'rsvpCount' => $invitation->rsvps()->count(),
             'giftSummary' => app(GiftPayoutService::class)->summary($invitation),
             'giftReceived' => (int) $invitation->weddingGifts()->where('transaction_status', 'paid')->sum('gift_amount'),
             'transfers' => $invitation->payoutRequests()->latest('paid_at')->latest('id')->get(),
@@ -135,6 +136,7 @@ class CustomInvitationController extends Controller
             'story.*.title' => $text(100),
             'story.*.when' => ['nullable', 'date_format:Y-m'],
             'story.*.body' => $text(600),
+            'rsvp_enabled' => ['nullable', 'boolean'],
             'gift_active' => ['nullable', 'boolean'],
             'gift_receiver_name' => ['nullable', 'required_if:gift_active,1', 'string', 'max:80', 'not_regex:/[<>]/'],
             'gift_minimum_amount' => ['nullable', 'integer', 'min:10000', 'max:100000000'],
@@ -187,6 +189,7 @@ class CustomInvitationController extends Controller
             $this->applyMusic($request, $invitation, $data['music_id'] ?? null);
             // Made-to-order invitations are handed over by link and stay out of the app's public feed.
             $invitation->is_hidden_from_feed = true;
+            $invitation->rsvp_enabled = (bool) ($data['rsvp_enabled'] ?? false);
             $invitation->order_details = array_filter(collect($data['order'] ?? [])->only(self::ORDER_FIELDS)->all()) ?: null;
 
             foreach (['groom_photo', 'bride_photo'] as $field) {
@@ -209,7 +212,7 @@ class CustomInvitationController extends Controller
                 $invitation->status = 'published';
                 $invitation->published_at ??= now();
                 $invitation->slug ??= $invitation->uniqueSlug();
-                // The private link the customer opens to watch incoming gifts.
+                // The private link the customer opens to watch answers and incoming gifts.
                 $invitation->monitor_token ??= Str::random(40);
             } elseif ($invitation->status !== 'published') {
                 $invitation->status = 'draft';

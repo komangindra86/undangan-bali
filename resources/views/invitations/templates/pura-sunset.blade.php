@@ -114,6 +114,7 @@
         <section class="section reveal"><h2>Momen Bahagia</h2></section>
         <div class="gallery reveal">@foreach ($gallery as $photo)<img src="{{ Storage::url($photo) }}" alt="Momen bahagia">@endforeach</div>
     @endif
+    @include('invitations.partials.rsvp')
     @if (($isPreview || $invitation->giftSetting?->is_active) && $invitation->giftSetting)
         @include('invitations.partials.wedding-gift')
     @endif

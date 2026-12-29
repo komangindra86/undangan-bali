@@ -93,6 +93,7 @@
     @if(count($gallery))
     <section class="section float-in"><p class="label">Galeri Bahagia</p><div class="mosaic">@foreach($gallery as $photo)<img src="{{ Storage::url($photo) }}" alt="Foto galeri pernikahan">@endforeach</div></section>
     @endif
+    @include('invitations.partials.rsvp')
     @if(($isPreview || $invitation->giftSetting?->is_active) && $invitation->giftSetting)
         @include('invitations.partials.wedding-gift')
     @endif

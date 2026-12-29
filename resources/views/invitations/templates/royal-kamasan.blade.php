@@ -445,6 +445,7 @@
         </section>
     @endif
 
+    @include('invitations.partials.rsvp')
     @if (($isPreview || $invitation->giftSetting?->is_active) && $invitation->giftSetting)
         @include('invitations.partials.wedding-gift')
     @endif
