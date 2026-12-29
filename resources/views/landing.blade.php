@@ -31,8 +31,8 @@
     <section class="hero" id="beranda">
         <div class="hero-grid shell">
             <div class="hero-copy reveal">
-                <p class="eyebrow">Undangan digital Bali</p>
-                <h1 class="display">Cerita cinta Bali, <em>hadir lebih dekat.</em></h1>
+                <p class="eyebrow">Bali Santih</p>
+                <h1 class="display">Undangan digital Bali, <em>gratis dibuat sendiri.</em></h1>
                 <p class="hero-lead">Undangan untuk pernikahan, metatah, otonan, tiga bulanan, sampai ulang tahun. Buat sendiri gratis di aplikasi, atau minta kami yang mengerjakan.</p>
                 <div class="hero-actions">
                     <a class="button button-primary not-apple" href="{{ $playStoreUrl }}" data-klik="aplikasi" target="_blank" rel="noopener noreferrer">Download di Google Play <span aria-hidden="true">→</span></a>

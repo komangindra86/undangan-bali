@@ -8,8 +8,9 @@ use Illuminate\Support\Facades\DB;
 /** Daily counts of what visitors do on the public site; one row per day, action, page and template. */
 class SiteEvent extends Model
 {
-    /** lihat: the page was opened; aplikasi: went to Google Play; whatsapp: started an order; contoh: opened a preview. */
-    public const ACTIONS = ['lihat', 'aplikasi', 'whatsapp', 'contoh'];
+    /** lihat: the page was opened; aplikasi: went to Google Play; whatsapp: started an order; contoh: opened a preview; tamu: came from the
+     *  line at the bottom of an invitation. */
+    public const ACTIONS = ['lihat', 'aplikasi', 'whatsapp', 'contoh', 'tamu'];
 
     public $timestamps = false;
 

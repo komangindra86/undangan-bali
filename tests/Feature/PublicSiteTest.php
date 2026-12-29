@@ -80,8 +80,57 @@ class PublicSiteTest extends TestCase
             ->assertSee('<loc>https://undangan.test/template</loc>', false)
             ->assertSee('<loc>https://undangan.test/undangan/otonan</loc>', false);
 
-        $this->assertCount(2 + count(config('upacara')), simplexml_load_string($response->getContent())->url);
+        $this->assertCount(2 + count(config('upacara')) + count(config('kata_undangan')), simplexml_load_string($response->getContent())->url);
         $this->assertStringContainsString('Sitemap: ', file_get_contents(public_path('robots.txt')));
+    }
+
+    public function test_example_wording_has_a_page_per_ceremony_linked_from_the_ceremony(): void
+    {
+        foreach (config('kata_undangan') as $page => $wording) {
+            $ceremony = config('upacara')[$wording['ceremony']];
+            $response = $this->get('/contoh-undangan/'.$page)->assertOk()
+                ->assertSee($wording['heading'])
+                ->assertSee('<link rel="canonical" href="https://undangan.test/contoh-undangan/'.$page.'">', false)
+                ->assertSee($ceremony['sample'])
+                ->assertSee('utm_campaign%3Dkata-'.$page, false)
+                ->assertDontSee('noindex', false);
+            foreach ($wording['texts'] as $item) {
+                $response->assertSee($item['title'])->assertSee($item['text']);
+            }
+            $this->assertSame(count($wording['texts']) + 1, substr_count($response->getContent(), ' data-salin>'));
+            $this->assertLessThanOrEqual(65, mb_strlen($wording['title']));
+            $this->assertLessThanOrEqual(160, mb_strlen($wording['description']));
+
+            $this->get('/undangan/'.$wording['ceremony'])->assertSee('Lihat versi WhatsApp')->assertSee('/contoh-undangan/'.$page.'"', false);
+            $this->withHeader('User-Agent', self::PHONE)->post('/kunjungan', ['action' => 'lihat', 'page' => 'kata-'.$page])->assertNoContent();
+        }
+
+        $this->get('/undangan/ulang-tahun')->assertDontSee('Lihat versi WhatsApp');
+        $this->get('/contoh-undangan/tidak-ada')->assertNotFound();
+    }
+
+    public function test_the_line_under_an_invitation_leads_guests_to_the_same_ceremony(): void
+    {
+        foreach (InvitationTemplate::where('is_active', true)->get() as $template) {
+            $page = collect(config('upacara'))->search(fn (array $ceremony) => $ceremony['type'] === $template->invitation_type);
+            $this->get('/preview/templates/'.$template->slug)->assertOk()
+                ->assertSee('/undangan/'.$page.'" target="_blank" rel="noopener"', false)
+                ->assertDontSee('dari=undangan', false);
+        }
+
+        $invitation = Invitation::create([
+            'user_id' => User::factory()->create()->id,
+            'template_id' => InvitationTemplate::where('slug', 'jepun-kirana')->value('id'),
+            'invitation_type' => 'wedding', 'status' => 'published', 'published_at' => now(), 'slug' => 'uji-kredit',
+            'groom_full_name' => 'I Made Wira', 'groom_nickname' => 'Wira',
+            'bride_full_name' => 'Ni Putu Ayu', 'bride_nickname' => 'Ayu',
+            'event_type' => 'Pawiwahan', 'event_date' => now()->addMonth()->toDateString(), 'start_time' => '10:00',
+            'venue_name' => 'Bale Banjar Ubud', 'venue_address' => 'Ubud, Gianyar',
+        ]);
+        $this->get('/u/'.$invitation->slug)->assertOk()->assertSee('/undangan/pernikahan?dari=undangan"', false);
+
+        $this->withHeader('User-Agent', self::PHONE)->post('/kunjungan', ['action' => 'tamu', 'page' => 'pernikahan'])->assertNoContent();
+        $this->assertDatabaseHas('site_events', ['action' => 'tamu', 'page' => 'pernikahan', 'total' => 1]);
     }
 
     public function test_visits_and_clicks_are_counted_per_day_and_shown_to_the_admin(): void

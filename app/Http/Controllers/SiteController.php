@@ -12,7 +12,7 @@ use Illuminate\Support\Collection;
 use Illuminate\Validation\Rule;
 use Illuminate\View\View;
 
-/** The public marketing pages: landing, template catalogue and one page per ceremony. */
+/** The public marketing pages: landing, template catalogue, one page per ceremony and example invitation wording. */
 class SiteController extends Controller
 {
     public function landing(): View
@@ -43,12 +43,30 @@ class SiteController extends Controller
                 : (Invitation::CHILD_CEREMONIES[$type]['meaning'] ?? null),
             'templates' => $this->templates()->where('invitation_type', $type)->values(),
             'others' => collect(config('upacara'))->except($page),
+            'wording' => collect(config('kata_undangan'))->search(fn (array $wording) => $wording['ceremony'] === $page) ?: null,
+        ]);
+    }
+
+    public function wording(string $page): View
+    {
+        $wording = config('kata_undangan')[$page] ?? abort(404);
+        $ceremony = config('upacara')[$wording['ceremony']];
+        $complete = ['title' => $wording['complete'], 'note' => 'Untuk halaman undangan digital atau kartu cetak.', 'text' => $ceremony['sample']];
+
+        return view('site.wording', [
+            'page' => $page,
+            'wording' => $wording,
+            'ceremony' => $ceremony,
+            'texts' => [$complete, ...$wording['texts']],
+            'templates' => $this->templates()->where('invitation_type', $ceremony['type'])->take(4)->values(),
+            'others' => collect(config('kata_undangan'))->except($page),
         ]);
     }
 
     public function sitemap(): Response
     {
-        $paths = ['', 'template', ...array_map(fn ($page) => 'undangan/'.$page, array_keys(config('upacara')))];
+        $paths = ['', 'template', ...array_map(fn ($page) => 'undangan/'.$page, array_keys(config('upacara'))),
+            ...array_map(fn ($page) => 'contoh-undangan/'.$page, array_keys(config('kata_undangan')))];
 
         return response()->view('site.sitemap', ['paths' => $paths])->header('Content-Type', 'application/xml');
     }
@@ -58,7 +76,7 @@ class SiteController extends Controller
     {
         $data = $request->validate([
             'action' => ['required', Rule::in(SiteEvent::ACTIONS)],
-            'page' => ['required', Rule::in(['beranda', 'template', ...array_keys(config('upacara'))])],
+            'page' => ['required', Rule::in(['beranda', 'template', ...array_keys(config('upacara')), ...array_map(fn ($page) => 'kata-'.$page, array_keys(config('kata_undangan')))])],
             'template' => ['nullable', 'string', 'max:80', Rule::exists('invitation_templates', 'slug')],
         ]);
 

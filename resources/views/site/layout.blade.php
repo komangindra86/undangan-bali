@@ -77,6 +77,9 @@
             @foreach (config('upacara') as $slug => $ceremony)
                 <a href="{{ route('site.ceremony', $slug) }}">Undangan {{ $ceremony['name'] }}</a>
             @endforeach
+            @foreach (config('kata_undangan') as $slug => $wording)
+                <a href="{{ route('site.wording', $slug) }}">Contoh kata undangan {{ $wording['name'] }}</a>
+            @endforeach
         </div>
         <div class="footer-grid shell">
             <span>&copy; {{ date('Y') }} Undangan Bali Santih. Dibuat dengan hangat di Bali.</span>
@@ -101,6 +104,7 @@
                 navigator.sendBeacon(@json(route('site.event', absolute: false)), data);
             };
             count('lihat');
+            if (new URLSearchParams(location.search).get('dari') === 'undangan') count('tamu');
             document.addEventListener('click', (event) => {
                 const link = event.target.closest('[data-klik]');
                 if (link) count(link.dataset.klik, link.dataset.template);
@@ -122,6 +126,6 @@
             revealed.forEach((element) => observer.observe(element));
         })();
     </script>
-    @yield('scripts')
+    @stack('scripts')
 </body>
 </html>

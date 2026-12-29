@@ -70,10 +70,10 @@
             <div>
                 <h2 class="display">Contoh kata-kata undangan</h2>
                 <p>Boleh disalin dan disesuaikan dengan acaramu.</p>
-                <div class="sample">
-                    <pre id="contoh-kata">{{ $ceremony['sample'] }}</pre>
-                    <button type="button" class="mini mini-free" id="salin">Salin teks</button>
-                </div>
+                @include('site.sample-text', ['text' => $ceremony['sample']])
+                @if ($wording)
+                    <p class="sample-more"><a href="{{ route('site.wording', $wording) }}">Lihat versi WhatsApp, bahasa Bali, dan ucapan selamat</a></p>
+                @endif
             </div>
         </div>
     </section>
@@ -110,21 +110,4 @@
             </div>
         </div>
     </section>
-@endsection
-
-@section('scripts')
-    <script>
-        document.getElementById('salin').addEventListener('click', async (event) => {
-            const text = document.getElementById('contoh-kata');
-            const button = event.currentTarget;
-            try {
-                await navigator.clipboard.writeText(text.textContent);
-                button.textContent = 'Tersalin';
-            } catch {
-                getSelection().selectAllChildren(text);
-                button.textContent = 'Teks dipilih, tekan salin';
-            }
-            setTimeout(() => { button.textContent = 'Salin teks'; }, 2500);
-        });
-    </script>
 @endsection

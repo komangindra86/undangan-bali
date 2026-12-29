@@ -21,6 +21,7 @@ use Illuminate\Support\Facades\Route;
 Route::get('/', [SiteController::class, 'landing'])->name('landing');
 Route::get('/template', [SiteController::class, 'catalogue'])->name('site.catalogue');
 Route::get('/undangan/{page}', [SiteController::class, 'ceremony'])->name('site.ceremony');
+Route::get('/contoh-undangan/{page}', [SiteController::class, 'wording'])->name('site.wording');
 Route::get('/sitemap.xml', [SiteController::class, 'sitemap'])->name('site.sitemap');
 Route::post('/kunjungan', [SiteController::class, 'event'])->middleware('throttle:60,1')->name('site.event');
 

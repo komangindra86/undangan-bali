@@ -94,3 +94,23 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
     .sample{padding:20px}
     .ceremony-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 14px}
 }
+
+.sample-more{margin:16px 0 0}
+.sample-more a,.designs-lead a{color:inherit;font-weight:600;text-decoration:underline;text-underline-offset:4px}
+.designs-lead{max-width:640px;margin:-10px 0 26px;color:#d4c8b9}
+.designs+.designs-lead{margin:30px 0 0}
+.wording>.shell{display:grid;grid-template-columns:260px minmax(0,1fr);gap:64px;align-items:start}
+.wording-index{position:sticky;top:104px}
+.wording-index h2{margin:0 0 12px;font:700 16px "DM Sans",sans-serif}
+.wording-index ol{display:grid;gap:4px;margin:0;padding:0;list-style:none}
+.wording-index a{display:block;padding:8px 0;color:#5f5348;font-size:15px;line-height:1.4}
+.wording-index a:hover{color:var(--ink);text-decoration:underline;text-underline-offset:4px}
+.wording-list{display:grid;gap:56px;max-width:720px}
+.wording-list article{min-width:0;scroll-margin-top:100px}
+.wording-list h2{margin:0;font-size:clamp(26px,3vw,36px);line-height:1.15;text-wrap:balance}
+.wording-list article>p{margin:10px 0 18px;color:#5f5348}
+@media(max-width:760px){
+    .wording>.shell{grid-template-columns:minmax(0,1fr);gap:40px}
+    .wording-index{position:static}
+    .wording-index a{padding:10px 0;border-bottom:1px solid #d9c8aa}
+}

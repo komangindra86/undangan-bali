@@ -41,7 +41,7 @@
     @endforeach
 @endsection
 
-@section('scripts')
+@push('scripts')
     <script>
         (() => {
             const chips = [...document.querySelectorAll('[data-pilih]')];
@@ -59,4 +59,4 @@
             if (sections.some((section) => section.dataset.upacara === asked)) choose(asked);
         })();
     </script>
-@endsection
+@endpush

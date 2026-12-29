@@ -18,7 +18,7 @@ class ExampleTest extends TestCase
 
         $response
             ->assertStatus(200)
-            ->assertSee('Cerita cinta Bali')
+            ->assertSee('Undangan digital Bali, <em>', false)
             ->assertSee('Coba tanpa login')
             ->assertSee('Wedding Gift')
             ->assertSee('Biaya platform 1% dipotong dari nominal yang diajukan saat pemilik undangan mencairkan saldo.')
