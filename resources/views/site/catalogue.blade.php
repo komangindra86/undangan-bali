@@ -27,7 +27,7 @@
         <section class="designs-section" id="{{ $slug }}" data-upacara="{{ $slug }}">
             <div class="shell">
                 <div class="designs-heading">
-                    <h2 class="display">{{ $ceremony['name'] }}</h2>
+                    <h2 class="display">Undangan {{ $ceremony['name'] }}</h2>
                     <a href="{{ route('site.ceremony', $slug) }}">Tentang undangan {{ mb_strtolower($ceremony['name']) }} <span aria-hidden="true">→</span></a>
                 </div>
                 <div class="designs">

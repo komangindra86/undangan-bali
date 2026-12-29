@@ -105,7 +105,7 @@
             <h2 class="display">Undangan untuk upacara lain</h2>
             <div class="other-links">
                 @foreach ($others as $slug => $other)
-                    <a href="{{ route('site.ceremony', $slug) }}">{{ $other['name'] }}</a>
+                    <a href="{{ route('site.ceremony', $slug) }}">Undangan {{ $other['name'] }}</a>
                 @endforeach
             </div>
         </div>

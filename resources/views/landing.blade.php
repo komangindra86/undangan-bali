@@ -8,6 +8,7 @@
     $structured = [
         '@context' => 'https://schema.org',
         '@graph' => [
+            ['@type' => 'WebSite', 'name' => 'Undangan Bali Santih', 'alternateName' => 'Undangan Bali', 'url' => SiteLinks::canonical()],
             ['@type' => 'Organization', '@id' => SiteLinks::canonical('#organisasi'), 'name' => 'Undangan Bali Santih', 'url' => SiteLinks::canonical()],
             [
                 '@type' => 'MobileApplication', 'name' => 'Undangan Bali', 'operatingSystem' => 'Android', 'applicationCategory' => 'LifestyleApplication',
@@ -18,7 +19,7 @@
     ];
 @endphp
 
-@section('title', 'Undangan Digital Bali Gratis: Pernikahan, Otonan, Metatah | Bali Santih')
+@section('title', 'Undangan Digital Bali Gratis: Pernikahan, Metatah, Otonan')
 @section('description', 'Buat undangan digital Bali gratis untuk pernikahan, metatah, otonan, tiga bulanan, dan ulang tahun. Desain khusus mulai '.SiteLinks::priceFrom().'.')
 @section('path', '')
 @section('page', 'beranda')
@@ -98,7 +99,7 @@
                 @foreach (['pernikahan' => 'jepun-kirana', 'mepandes' => 'sekar-emas', 'otonan' => 'oton-kencana', 'tigang-sasih' => 'tunjung-petak', 'abulan-pitung-dina' => 'langit-kumara', 'megedong-gedongan' => 'padma-sari', 'ulang-tahun' => 'ceria-confetti'] as $slug => $sample)
                     <a class="ceremony-card" href="{{ route('site.ceremony', $slug) }}">
                         <img src="{{ asset('images/katalog/'.$sample.'.webp') }}" width="440" height="730" loading="lazy" alt="Contoh undangan {{ mb_strtolower($ceremonies[$slug]['name']) }} digital">
-                        <strong>{{ $ceremonies[$slug]['name'] }}</strong>
+                        <strong>Undangan {{ $ceremonies[$slug]['name'] }}</strong>
                     </a>
                 @endforeach
             </div>

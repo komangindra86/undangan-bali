@@ -81,7 +81,18 @@ class PublicSiteTest extends TestCase
             ->assertSee('<loc>https://undangan.test/undangan/otonan</loc>', false);
 
         $this->assertCount(2 + count(config('upacara')) + count(config('kata_undangan')), simplexml_load_string($response->getContent())->url);
+        $this->assertSame(InvitationTemplate::where('is_active', true)->count(), substr_count($response->getContent(), '<image:loc>https://undangan.test/images/katalog/'));
         $this->assertStringContainsString('Sitemap: ', file_get_contents(public_path('robots.txt')));
+    }
+
+    public function test_links_and_pictures_use_the_words_people_search_for(): void
+    {
+        foreach (['/', '/template', '/undangan/otonan'] as $path) {
+            $this->get($path)->assertSee('Undangan Metatah</', false)->assertSee('Undangan 3 Bulanan</', false);
+        }
+
+        $this->get('/undangan/mepandes')->assertSee('alt="Contoh undangan metatah digital desain Bale Gading"', false);
+        $this->get('/')->assertSee('"@type":"WebSite"', false);
     }
 
     public function test_example_wording_has_a_page_per_ceremony_linked_from_the_ceremony(): void

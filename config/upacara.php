@@ -4,7 +4,7 @@
  * The public pages for each kind of ceremony (/undangan/{key}), in the order they are listed on the site.
  *
  * type      the invitation type whose templates are shown (Invitation::TYPES)
- * name      short name used in cards, tabs and WhatsApp messages
+ * name      short name used in cards, tabs, links, picture texts and WhatsApp messages: the everyday word people search for
  * title     <title>, description <meta>, heading <h1>: the words people search for
  * first     optional: designs that open the list, before the rest in catalogue order
  * contents  what the app lets them fill in for this ceremony; keep it true to the app's form
@@ -24,7 +24,7 @@ return [
     ],
     'mepandes' => [
         'type' => 'mepandes',
-        'name' => 'Mepandes',
+        'name' => 'Metatah',
         'title' => 'Undangan Metatah / Mepandes Digital Gratis (Potong Gigi)',
         'description' => 'Undangan digital metatah, mepandes, atau potong gigi untuk satu atau beberapa peserta. Template bernuansa Bali, gratis lewat aplikasi.',
         'heading' => 'Undangan metatah (mepandes) digital',
@@ -44,10 +44,10 @@ return [
     ],
     'tigang-sasih' => [
         'type' => 'tigang_sasih',
-        'name' => 'Tigang Sasih',
-        'title' => 'Undangan Tiga Bulanan Bali Digital Gratis (Tigang Sasih)',
-        'description' => 'Undangan digital upacara tiga bulanan (tigang sasih) bayi. Isi nama, foto, dan lokasi di aplikasi, lalu bagikan lewat WhatsApp. Gratis.',
-        'heading' => 'Undangan tiga bulanan (tigang sasih) digital',
+        'name' => '3 Bulanan',
+        'title' => 'Undangan 3 Bulanan Bali Digital Gratis (Tigang Sasih)',
+        'description' => 'Undangan digital upacara 3 bulanan (tiga bulanan, tigang sasih) bayi. Isi nama, foto, dan lokasi di aplikasi, lalu bagikan lewat WhatsApp. Gratis.',
+        'heading' => 'Undangan 3 bulanan Bali (tigang sasih) digital',
         'lead' => 'Undangan 3 bulanan bayi dengan desain lembut bernuansa Bali, siap dibagikan ke keluarga dan kerabat.',
         'contents' => ['Nama dan foto buah hati', 'Anak ke berapa dan tanggal lahir', 'Nama ayah dan ibu', 'Tanggal, jam, dan lokasi Google Maps', 'Galeri foto dan musik latar', 'Nama tamu di tiap tautan'],
         'sample' => "Om Swastyastu\n\nAtas asung kertha wara nugraha Ida Sang Hyang Widhi Wasa/Tuhan Yang Maha Esa, kami bermaksud melaksanakan upacara Tigang Sasih (tiga bulanan) buah hati kami:\n\n[Nama anak]\nPutra/Putri dari [Nama ayah] dan [Nama ibu]\n\nHari/tanggal: [Hari, tanggal]\nPukul: [Jam] WITA\nTempat: [Alamat]\n\nMerupakan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir memberikan doa restu.\n\nOm Shanti, Shanti, Shanti Om",

@@ -63,10 +63,20 @@ class SiteController extends Controller
         ]);
     }
 
+    /** Every public page, with the design pictures each ceremony page shows so they can turn up in picture search. */
     public function sitemap(): Response
     {
-        $paths = ['', 'template', ...array_map(fn ($page) => 'undangan/'.$page, array_keys(config('upacara'))),
-            ...array_map(fn ($page) => 'contoh-undangan/'.$page, array_keys(config('kata_undangan')))];
+        $templates = $this->templates()->groupBy('invitation_type');
+        $paths = collect(['' => [], 'template' => []]);
+
+        foreach (config('upacara') as $page => $ceremony) {
+            $paths['undangan/'.$page] = $templates->get($ceremony['type'], collect())
+                ->map(fn (InvitationTemplate $template) => 'images/katalog/'.$template->slug.'.webp')
+                ->filter(fn (string $image) => is_file(public_path($image)));
+        }
+        foreach (array_keys(config('kata_undangan')) as $page) {
+            $paths['contoh-undangan/'.$page] = [];
+        }
 
         return response()->view('site.sitemap', ['paths' => $paths])->header('Content-Type', 'application/xml');
     }
