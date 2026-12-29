@@ -11,6 +11,7 @@
 <html lang="id">
 <head>
     <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex, nofollow">
     <title>{{ $isPreview ? 'Preview Ubud Garden' : 'Undangan '.$invitation->groom_nickname.' & '.$invitation->bride_nickname }}</title>
     @include('invitations.partials.link-preview')
     @include('invitations.partials.mobile-viewport')

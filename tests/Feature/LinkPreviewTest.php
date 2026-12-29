@@ -52,6 +52,22 @@ class LinkPreviewTest extends TestCase
         }
     }
 
+    public function test_search_engines_are_asked_to_leave_every_invitation_out(): void
+    {
+        $robots = '<meta name="robots" content="noindex, nofollow">';
+        foreach (InvitationTemplate::where('is_active', true)->get() as $template) {
+            $invitation = $this->publish($template);
+            foreach (['/u/'.$invitation->slug, '/preview/templates/'.$template->slug] as $address) {
+                $this->assertSame(1, substr_count($this->get($address)->assertOk()->getContent(), $robots), $address);
+            }
+        }
+
+        // Once its photos are cleaned up, a finished invitation shows a short page that still names the family.
+        $invitation->update(['status' => 'archived']);
+        $invitation->forceFill(['media_deleted_at' => now()])->save();
+        $this->get('/u/'.$invitation->slug)->assertOk()->assertSee('Undangan Diarsipkan')->assertSee($robots, false);
+    }
+
     public function test_the_title_names_the_occasion_and_the_people(): void
     {
         $titles = [

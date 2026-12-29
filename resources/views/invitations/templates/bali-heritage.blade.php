@@ -23,6 +23,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#284238">
+    <meta name="robots" content="noindex, nofollow">
     <title>{{ $isPreview ? 'Preview Puspa Kencana' : 'Undangan '.$invitation->groom_nickname.' & '.$invitation->bride_nickname }}</title>
     @include('invitations.partials.link-preview')
     <link rel="preconnect" href="https://fonts.googleapis.com">
