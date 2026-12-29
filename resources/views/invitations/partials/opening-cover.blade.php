@@ -15,6 +15,10 @@
 @endphp
 
 <style>
+    @if ($isPreview ?? false)
+    /* The sample couple stand full length: keep their faces in every frame, however it crops. */
+    img[src*="/pasangan-bali/"] { object-position: 50% 12% !important; }
+    @endif
     html.invitation-pending,
     html.invitation-pending body { height: 100%; overflow: hidden !important; overscroll-behavior: none; }
     .invitation-opening {

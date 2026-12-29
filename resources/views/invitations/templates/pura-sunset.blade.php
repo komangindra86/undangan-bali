@@ -1,11 +1,9 @@
 @php
     $isPreview = $isPreview ?? false;
-    $demoPhoto = 'templates/bali-preview/hero-couple.jpg';
-    $demoGallery = ['templates/bali-preview/gallery-evening.jpg', 'templates/bali-preview/gallery-details.jpg', 'templates/bali-preview/gallery-pavilion.jpg'];
-    $groomPhoto = $invitation->groom_photo ?: ($isPreview ? $demoPhoto : null);
-    $bridePhoto = $invitation->bride_photo ?: ($isPreview ? $demoPhoto : null);
-    $gallery = $isPreview ? $demoGallery : ($invitation->gallery_photos ?? []);
-    $hero = $isPreview ? $demoGallery[0] : ($gallery[0] ?? $groomPhoto ?? $bridePhoto ?? 'templates/bali-preview/gallery-evening.jpg');
+    $groomPhoto = $invitation->groom_photo;
+    $bridePhoto = $invitation->bride_photo;
+    $gallery = $invitation->gallery_photos ?? [];
+    $hero = $gallery[0] ?? $groomPhoto ?? $bridePhoto ?? 'templates/bali-preview/gallery-evening.jpg';
     $musicPath = $invitation->music_type === 'default' && $invitation->music ? $invitation->music->file_path : $invitation->music_file;
     $shareText = 'Kepada Yth. Bapak/Ibu/Saudara/i, kami mengundang untuk hadir di acara pernikahan kami. Buka undangan: '.url()->current();
 @endphp
@@ -15,6 +13,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>{{ $isPreview ? 'Preview Pura Sunset' : 'Undangan '.$invitation->groom_nickname.' & '.$invitation->bride_nickname }}</title>
+    @include('invitations.partials.link-preview')
     @include('invitations.partials.mobile-viewport')
     <style>
         * { box-sizing: border-box; } html { scroll-behavior: smooth; }
@@ -25,6 +24,7 @@
         .cover img { animation:cinema 14s ease-in-out infinite alternate; height:100%; inset:0; object-fit:cover; position:absolute; width:100%; }
         .cover:after { background:linear-gradient(to bottom,rgba(20,9,16,.38),rgba(20,9,16,.4) 38%,#1a1017 100%); content:""; inset:0; position:absolute; }
         .cover > * { position:relative; z-index:1; }
+        .cover > img { z-index:0; }
         .small { color:#f1ac7e; font-size:11px; letter-spacing:.48em; margin:0; text-transform:uppercase; }
         h1 { color:#ffe5c9; font-family: Georgia, serif; font-size:51px; font-weight:400; line-height:1.18; margin:0; }
         h1 em { color:#e68d60; display:block; font-size:34px; font-style:normal; margin:10px; }

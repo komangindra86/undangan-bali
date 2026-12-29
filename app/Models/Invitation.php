@@ -386,6 +386,33 @@ class Invitation extends Model
         };
     }
 
+    /** "Undangan Pernikahan", "Undangan Otonan": the invitation named by its occasion. */
+    public function getOccasionTitleAttribute(): string
+    {
+        return 'Undangan '.match (true) {
+            $this->isBirthday() => 'Ulang Tahun',
+            $this->isMegedong() => 'Megedong-gedongan',
+            $this->isChildCeremony(), $this->isMepandes() => $this->ceremony_title,
+            default => 'Pernikahan',
+        };
+    }
+
+    /** Title of the card that WhatsApp and other apps show for the link. */
+    public function getShareTitleAttribute(): string
+    {
+        return Str::limit($this->occasion_title.' '.$this->display_name, 90);
+    }
+
+    /** The date leads, because apps cut the text short. */
+    public function getShareDescriptionAttribute(): string
+    {
+        $when = $this->event_date?->translatedFormat('l, d F Y');
+        $where = $this->venue_name ? 'di '.Str::limit($this->venue_name, 60) : null;
+        $details = ucfirst(implode(' ', array_filter([$when, $where])));
+
+        return ($details ? $details.'. ' : '').'Kami mengundang Bapak/Ibu/Saudara/i untuk hadir dan memberikan doa restu.';
+    }
+
     /**
      * Small line above the names on the opening cover.
      */

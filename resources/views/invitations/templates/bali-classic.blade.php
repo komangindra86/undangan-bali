@@ -4,6 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Undangan {{ $invitation->groom_nickname }} & {{ $invitation->bride_nickname }}</title>
+    @include('invitations.partials.link-preview')
     <script src="https://cdn.tailwindcss.com"></script>
     <style>
         body { background: #19140f; }

@@ -43,6 +43,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="robots" content="noindex, nofollow">
     <title>{{ $isPreview ? 'Preview '.$invitation->template->name : $invitation->ceremony_title.' '.$invitation->display_name }}</title>
+    @include('invitations.partials.link-preview')
     <link rel="stylesheet" href="{{ asset('css/upacara-bali.css') }}">
 </head>
 <body class="ub ub--{{ $design }}{{ $coverPhoto ? '' : ' ub-cover-art' }}">

@@ -7,23 +7,17 @@ use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 
 /**
- * What every premium wedding design shows, worked out once: photos (or sample ones in a preview), the couple's
+ * What every premium wedding design shows, worked out once: photos, the couple's
  * story from the invitation's moments, the guest named in the link, and the links for sharing and the calendar.
  */
 class PremiumWedding
 {
+    /** Opens an invitation that has no photo of its own. */
     private const DEMO_PHOTO = 'templates/bali-preview/hero-couple.jpg';
-
-    private const DEMO_GALLERY = [
-        'templates/bali-preview/gallery-pavilion.jpg',
-        'templates/bali-preview/gallery-details.jpg',
-        'templates/bali-preview/gallery-evening.jpg',
-        'templates/bali-preview/hero-couple.jpg',
-    ];
 
     public static function data(Invitation $invitation, bool $isPreview): array
     {
-        $gallery = $isPreview ? self::DEMO_GALLERY : ($invitation->gallery_photos ?? []);
+        $gallery = $invitation->gallery_photos ?? [];
         $startTime = substr((string) $invitation->start_time, 0, 5);
         $endTime = $invitation->end_time ? substr((string) $invitation->end_time, 0, 5) : null;
         $couple = $invitation->groom_nickname.' & '.$invitation->bride_nickname;
@@ -33,9 +27,9 @@ class PremiumWedding
         return [
             'isPreview' => $isPreview,
             'gallery' => $gallery,
-            'groomPhoto' => $invitation->groom_photo ?: ($isPreview ? self::DEMO_PHOTO : null),
-            'bridePhoto' => $invitation->bride_photo ?: ($isPreview ? self::DEMO_PHOTO : null),
-            'heroPhoto' => $isPreview ? self::DEMO_PHOTO : ($gallery[0] ?? $invitation->groom_photo ?? $invitation->bride_photo),
+            'groomPhoto' => $invitation->groom_photo,
+            'bridePhoto' => $invitation->bride_photo,
+            'heroPhoto' => $gallery[0] ?? $invitation->groom_photo ?? $invitation->bride_photo,
             'demoPhoto' => self::DEMO_PHOTO,
             'musicPath' => $invitation->music_type === 'default' && $invitation->music ? $invitation->music->file_path : $invitation->music_file,
             'couple' => $couple,

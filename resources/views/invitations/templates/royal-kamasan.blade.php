@@ -1,15 +1,9 @@
 @php
     $isPreview = $isPreview ?? false;
-    $demoPhoto = 'templates/bali-preview/hero-couple.jpg';
-    $demoGallery = [
-        'templates/bali-preview/gallery-details.jpg',
-        'templates/bali-preview/gallery-evening.jpg',
-        'templates/bali-preview/gallery-pavilion.jpg',
-    ];
-    $groomPhoto = $invitation->groom_photo ?: ($isPreview ? $demoPhoto : null);
-    $bridePhoto = $invitation->bride_photo ?: ($isPreview ? $demoPhoto : null);
-    $gallery = $isPreview ? $demoGallery : ($invitation->gallery_photos ?? []);
-    $hero = $isPreview ? $demoGallery[0] : ($gallery[0] ?? $groomPhoto ?? $bridePhoto ?? 'templates/bali-preview/gallery-details.jpg');
+    $groomPhoto = $invitation->groom_photo;
+    $bridePhoto = $invitation->bride_photo;
+    $gallery = $invitation->gallery_photos ?? [];
+    $hero = $gallery[0] ?? $groomPhoto ?? $bridePhoto ?? 'templates/bali-preview/gallery-details.jpg';
     $musicPath = $invitation->music_type === 'default' && $invitation->music ? $invitation->music->file_path : $invitation->music_file;
     $shareText = 'Kepada Yth. Bapak/Ibu/Saudara/i, kami mengundang untuk hadir di acara pernikahan kami. Buka undangan: '.url()->current();
 @endphp
@@ -19,6 +13,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>{{ $isPreview ? 'Preview Royal Kamasan' : 'Undangan '.$invitation->groom_nickname.' & '.$invitation->bride_nickname }}</title>
+    @include('invitations.partials.link-preview')
     @include('invitations.partials.mobile-viewport')
     <style>
         :root {

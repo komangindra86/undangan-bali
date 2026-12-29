@@ -9,7 +9,6 @@
             'accent' => '#cf9c46',
             'soft' => '#f6dfad',
             'motif' => '#c8913e24',
-            'hero' => 'templates/bali-preview/hero-couple.jpg',
             'ceremony' => 'Pawiwahan Adat Bali',
         ],
         'pura-sunset' => [
@@ -19,7 +18,6 @@
             'accent' => '#e58e59',
             'soft' => '#ffd9bb',
             'motif' => '#ed956530',
-            'hero' => 'templates/bali-preview/gallery-evening.jpg',
             'ceremony' => 'Janji Suci di Senja Bali',
         ],
         'ubud-garden' => [
@@ -29,7 +27,6 @@
             'accent' => '#d2ab5f',
             'soft' => '#f1e3b6',
             'motif' => '#d4b36224',
-            'hero' => 'templates/bali-preview/gallery-pavilion.jpg',
             'ceremony' => 'Pawiwahan di Taman Ubud',
         ],
     ];
@@ -38,18 +35,10 @@
         ? $invitation->music->file_path
         : $invitation->music_file;
     $shareText = 'Kepada Yth. Bapak/Ibu/Saudara/i, kami mengundang untuk hadir di acara pernikahan kami. Buka undangan: '.url()->current();
-    $demoPhoto = 'templates/bali-preview/hero-couple.jpg';
-    $groomPhoto = $invitation->groom_photo ?: ($isPreview ? $demoPhoto : null);
-    $bridePhoto = $invitation->bride_photo ?: ($isPreview ? $demoPhoto : null);
-    $demoGallery = [
-        'templates/bali-preview/gallery-details.jpg',
-        'templates/bali-preview/gallery-pavilion.jpg',
-        'templates/bali-preview/gallery-evening.jpg',
-    ];
-    $gallery = $isPreview ? $demoGallery : ($invitation->gallery_photos ?? []);
-    $hero = $isPreview
-        ? $theme['hero']
-        : ($gallery[0] ?? $groomPhoto ?? $bridePhoto ?? 'templates/bali-preview/gallery-pavilion.jpg');
+    $groomPhoto = $invitation->groom_photo;
+    $bridePhoto = $invitation->bride_photo;
+    $gallery = $invitation->gallery_photos ?? [];
+    $hero = $gallery[0] ?? $groomPhoto ?? $bridePhoto ?? 'templates/bali-preview/gallery-pavilion.jpg';
 @endphp
 <!DOCTYPE html>
 <html lang="id">
@@ -57,6 +46,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>{{ $isPreview ? 'Preview '.$theme['label'] : 'Undangan '.$invitation->groom_nickname.' & '.$invitation->bride_nickname }}</title>
+    @include('invitations.partials.link-preview')
     @include('invitations.partials.mobile-viewport')
     <style>
         :root {

@@ -5,6 +5,7 @@
 .env.production
 /mobile/.env
 /musik pixbay/
+/foto/
 .phpactor.json
 .phpunit.result.cache
 /.codex-remote-attachments

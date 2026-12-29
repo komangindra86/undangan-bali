@@ -1,15 +1,9 @@
 @php
     $isPreview = $isPreview ?? false;
     $frame = 'templates/bali-heritage/bali-heritage-frame.jpg';
-    $demoPhoto = 'templates/bali-preview/hero-couple.jpg';
-    $demoGallery = [
-        'templates/bali-preview/gallery-details.jpg',
-        'templates/bali-preview/gallery-pavilion.jpg',
-        'templates/bali-preview/gallery-evening.jpg',
-    ];
-    $groomPhoto = $invitation->groom_photo ?: ($isPreview ? $demoPhoto : null);
-    $bridePhoto = $invitation->bride_photo ?: ($isPreview ? $demoPhoto : null);
-    $gallery = $isPreview ? $demoGallery : ($invitation->gallery_photos ?? []);
+    $groomPhoto = $invitation->groom_photo;
+    $bridePhoto = $invitation->bride_photo;
+    $gallery = $invitation->gallery_photos ?? [];
     $musicPath = $invitation->music_type === 'default' && $invitation->music
         ? $invitation->music->file_path
         : $invitation->music_file;
@@ -30,6 +24,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#284238">
     <title>{{ $isPreview ? 'Preview Puspa Kencana' : 'Undangan '.$invitation->groom_nickname.' & '.$invitation->bride_nickname }}</title>
+    @include('invitations.partials.link-preview')
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600;700&family=Parisienne&display=swap" rel="stylesheet">
@@ -189,7 +184,6 @@
             place-items: center;
         }
         .heritage-portrait img { display: block; height: 100%; min-height: 0; min-width: 0; object-fit: cover; transition: transform 1.1s cubic-bezier(.2, .75, .25, 1); width: 100%; }
-        .heritage-portrait img.heritage-demo-photo { object-position: center 68%; }
         .heritage-initial { color: #fff8ea; font: 700 68px/1 "Cormorant Garamond", Georgia, serif; }
         .heritage-person h2 { margin: 8px 0 10px; }
         .heritage-amp { animation: heritage-float 3.8s ease-in-out infinite; color: var(--heritage-gold); font: 400 52px/1 Parisienne, cursive; text-align: center; }
@@ -325,7 +319,7 @@
         <article class="heritage-person">
             <div class="heritage-portrait groom">
                 @if ($groomPhoto)
-                    <img class="{{ $isPreview ? 'heritage-demo-photo' : '' }}" src="{{ $mediaUrl($groomPhoto) }}" alt="Foto {{ $invitation->groom_full_name }}">
+                    <img src="{{ $mediaUrl($groomPhoto) }}" alt="Foto {{ $invitation->groom_full_name }}">
                 @else
                     <span class="heritage-initial">{{ mb_substr($invitation->groom_nickname, 0, 1) }}</span>
                 @endif
@@ -338,7 +332,7 @@
         <article class="heritage-person">
             <div class="heritage-portrait bride">
                 @if ($bridePhoto)
-                    <img class="{{ $isPreview ? 'heritage-demo-photo' : '' }}" src="{{ $mediaUrl($bridePhoto) }}" alt="Foto {{ $invitation->bride_full_name }}">
+                    <img src="{{ $mediaUrl($bridePhoto) }}" alt="Foto {{ $invitation->bride_full_name }}">
                 @else
                     <span class="heritage-initial">{{ mb_substr($invitation->bride_nickname, 0, 1) }}</span>
                 @endif

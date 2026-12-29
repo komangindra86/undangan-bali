@@ -13,6 +13,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="robots" content="noindex, nofollow">
     <title>{{ $isPreview ? 'Preview '.$invitation->template->name : 'Ulang Tahun '.$invitation->display_name }}</title>
+    @include('invitations.partials.link-preview')
     <link rel="stylesheet" href="{{ asset('css/birthday-invitation.css') }}">
 </head>
 <body class="birthday birthday--{{ $birthdayTheme }}">

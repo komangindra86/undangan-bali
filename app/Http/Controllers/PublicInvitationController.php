@@ -8,6 +8,7 @@ use App\Models\InvitationView;
 use App\Models\WeddingGiftSetting;
 use App\Services\GiftPayoutService;
 use App\Support\GiftFee;
+use App\Support\WeddingSamplePhotos;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
@@ -113,6 +114,9 @@ class PublicInvitationController extends Controller
             'music_type' => 'none',
             'slug' => 'preview-'.$template->slug,
         ]);
+        if ($template->invitation_type === 'wedding') {
+            WeddingSamplePhotos::addTo($invitation, $template->slug);
+        }
         if ($template->invitation_type === 'birthday') {
             $invitation->fill([
                 'invitation_type' => 'birthday',
@@ -239,6 +243,8 @@ class PublicInvitationController extends Controller
         ]);
 
         $invitation->load(['template', 'music', 'giftSetting']);
+        // For this page only, never saved.
+        WeddingSamplePhotos::addTo($invitation, $template->slug);
 
         return view($template->blade_view ?: 'invitations.templates.bali-experience', [
             'invitation' => $invitation,

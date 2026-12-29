@@ -3,20 +3,15 @@
     $isPreview = $isPreview ?? false;
     $ornaments = 'invitations.templates.upacara-anak.ornaments.';
     $demoPhoto = 'templates/bali-preview/hero-couple.jpg';
-    $demoGallery = [
-        'templates/bali-preview/gallery-pavilion.jpg',
-        'templates/bali-preview/gallery-details.jpg',
-        'templates/bali-preview/gallery-evening.jpg',
-    ];
     $mediaUrl = static function (string $path): string {
         $url = Storage::url($path);
 
         return parse_url($url, PHP_URL_PATH) ?: $url;
     };
-    $gallery = $isPreview ? $demoGallery : ($invitation->gallery_photos ?? []);
-    $groomPhoto = $invitation->groom_photo ?: ($isPreview ? $demoPhoto : null);
-    $bridePhoto = $invitation->bride_photo ?: ($isPreview ? $demoPhoto : null);
-    $heroPhoto = $isPreview ? $demoPhoto : ($gallery[0] ?? $invitation->groom_photo ?? $invitation->bride_photo);
+    $gallery = $invitation->gallery_photos ?? [];
+    $groomPhoto = $invitation->groom_photo;
+    $bridePhoto = $invitation->bride_photo;
+    $heroPhoto = $gallery[0] ?? $groomPhoto ?? $bridePhoto;
     $musicPath = $invitation->music_type === 'default' && $invitation->music ? $invitation->music->file_path : $invitation->music_file;
     $couple = $invitation->groom_nickname.' & '.$invitation->bride_nickname;
     $startTime = substr((string) $invitation->start_time, 0, 5);
@@ -61,6 +56,7 @@
     <meta name="robots" content="noindex, nofollow">
     <meta name="theme-color" content="#fbf1dc">
     <title>{{ $isPreview ? 'Preview '.$invitation->template->name : 'Undangan '.$couple }}</title>
+    @include('invitations.partials.link-preview')
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600;700&family=Parisienne&display=swap" rel="stylesheet">
