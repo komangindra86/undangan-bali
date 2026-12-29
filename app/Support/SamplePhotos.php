@@ -7,7 +7,7 @@ use App\Models\Invitation;
 /**
  * The people shown in a design's sample invitation. The photos are put on the sample itself, so every design shows
  * them the way it would show a real family's. Never save them on an invitation: archived invitations have their
- * photo files deleted, and a real invitation must never show the sample family. Birthday samples have no photos yet.
+ * photo files deleted, and a real invitation must never show the sample family.
  */
 class SamplePhotos
 {
@@ -23,6 +23,7 @@ class SamplePhotos
         'pitung_dina' => [self::CEREMONIES.'tigang-sasih/', ['merah-emas', 'putih-emas', 'hijau', 'merah-muda']],
         'tigang_sasih' => [self::CEREMONIES.'tigang-sasih/', ['merah-emas', 'putih-emas', 'hijau', 'merah-muda']],
         'otonan' => [self::CEREMONIES.'otonan/', ['krem', 'merah-muda', 'hijau', 'songket', 'biru']],
+        'birthday' => [self::CEREMONIES.'ulang-tahun/', ['pelangi', 'persik', 'merah-muda', 'kupu-kupu', 'taman']],
         'mepandes' => [self::CEREMONIES.'mepandes/', ['gapura', 'penjor', 'bale', 'teratai', 'sawah']],
     ];
 
@@ -55,6 +56,9 @@ class SamplePhotos
         'otonan-rare-kencana' => 'krem',
         'otonan-sekar-jepun' => 'krem',
         'otonan-langit-kumara' => 'biru',
+        'ceria-confetti' => 'pelangi',
+        'ruang-putih' => 'taman',
+        'bali-pradnyan' => 'persik',
         'bale-gading' => 'teratai',
         'sekar-emas' => 'bale',
         'wastra-songket' => 'penjor',
@@ -62,10 +66,6 @@ class SamplePhotos
 
     public static function addTo(Invitation $invitation, string $design, string $type): void
     {
-        if (! isset(self::GALLERIES[$type])) {
-            return;
-        }
-
         [$path, $photos] = self::GALLERIES[$type];
         $lead = self::LEAD[$design] ?? ($type === 'wedding' ? 'payas-agung' : $photos[0]);
 
@@ -84,6 +84,11 @@ class SamplePhotos
             ]),
             'mepandes' => $invitation->participants = collect($invitation->participants)
                 ->map(fn (array $person, int $index) => $person + ['photo' => $path.'peserta-'.($index + 1).'.webp'])->all(),
+            // Shown large, so the whole photo; the gallery then holds the others.
+            'birthday' => $invitation->fill([
+                'celebrant_photo' => $invitation->gallery_photos[0],
+                'gallery_photos' => array_slice($invitation->gallery_photos, 1),
+            ]),
             default => $invitation->child_photo = $path.'potret-'.$lead.'.webp',
         };
     }

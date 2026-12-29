@@ -38,7 +38,7 @@ class BirthdayInvitationTest extends TestCase
             $this->get('/preview/templates/'.$slug.'?to=Teman%20Kirana')->assertOk()
                 ->assertSee('Buka Undangan')->assertSee('Teman Kirana')
                 ->assertSee('Kado Digital')->assertSee('Lihat Simulasi Pembayaran')
-                ->assertSee('birthday-celebration.svg')->assertDontSee('Wira &amp; Ayu', false);
+                ->assertSee('<strong>1</strong> tahun penuh cerita', false)->assertDontSee('Wira &amp; Ayu', false);
         }
     }
 

@@ -21,6 +21,7 @@ class SamplePhotosTest extends TestCase
         'pitung_dina' => [SamplePhotos::CEREMONIES.'tigang-sasih/', 5],
         'tigang_sasih' => [SamplePhotos::CEREMONIES.'tigang-sasih/', 5],
         'otonan' => [SamplePhotos::CEREMONIES.'otonan/', 6],
+        'birthday' => [SamplePhotos::CEREMONIES.'ulang-tahun/', 5],
         'mepandes' => [SamplePhotos::CEREMONIES.'mepandes/', 7],
     ];
 
@@ -32,8 +33,7 @@ class SamplePhotosTest extends TestCase
 
     public function test_every_sample_shows_its_people_and_the_photos_are_light(): void
     {
-        // Birthdays have no sample photos yet.
-        foreach (InvitationTemplate::where('invitation_type', '!=', 'birthday')->get() as $template) {
+        foreach (InvitationTemplate::all() as $template) {
             [$folder, $count] = self::PHOTOS[$template->invitation_type];
             $html = $this->get('/preview/templates/'.$template->slug)->assertOk()->getContent();
             preg_match_all('#/storage/(templates/(?:pasangan-bali|contoh)/[\w/-]+\.webp)#', $html, $found);
@@ -61,6 +61,7 @@ class SamplePhotosTest extends TestCase
                 'groom_full_name' => 'I Made Wira', 'groom_nickname' => 'Wira',
                 'bride_full_name' => 'Ni Putu Ayu', 'bride_nickname' => 'Ayu',
                 'child_full_name' => 'I Putu Bagus', 'child_nickname' => 'Bagus', 'child_gender' => 'putra',
+                'celebrant_full_name' => 'Ni Putu Kirana', 'celebrant_nickname' => 'Kirana',
                 'participants' => [['full_name' => 'Ni Luh Sari', 'nickname' => 'Sari', 'gender' => 'putri', 'age' => 17]],
                 'event_type' => 'Acara', 'event_date' => '2027-02-27', 'start_time' => '10:00',
                 'venue_name' => 'Bale Banjar Ubud', 'venue_address' => 'Ubud, Gianyar',
@@ -71,6 +72,9 @@ class SamplePhotosTest extends TestCase
                 ->assertDontSee(SamplePhotos::CEREMONIES, false)
                 ->assertDontSee('pratinjau/contoh/', false);
 
+            if ($invitation->isBirthday()) {
+                $page->assertSee('birthday-celebration.svg');
+            }
             if ($invitation->isChildCeremony() || $invitation->isMepandes()) {
                 // Without a photo the opening cover is the design's own illustration, embedded in the page.
                 $page->assertSee('ub-cover-art')->assertSee('data:image/svg+xml;base64,', false);

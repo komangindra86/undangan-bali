@@ -26,8 +26,8 @@ class LinkPreviewTest extends TestCase
     public function test_every_design_shows_a_title_and_its_own_picture_when_shared(): void
     {
         foreach (InvitationTemplate::where('is_active', true)->get() as $template) {
-            // A design's sample has a picture of its own, with the sample family on it; birthdays have none yet.
-            $sample = ($template->invitation_type !== 'birthday' ? 'contoh/' : '').$template->slug.'.jpg';
+            // A design's sample has a picture of its own, with the sample family on it.
+            $sample = 'contoh/'.$template->slug.'.jpg';
             foreach ([$template->slug.'.jpg', $sample] as $file) {
                 $picture = public_path('images/pratinjau/'.$file);
                 $this->assertFileExists($picture);

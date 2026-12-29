@@ -21,7 +21,9 @@
     img[src*="/templates/contoh/"] { object-position: 50% 12% !important; }
     /* The babies lie lower in the picture: lift them so the names do not cover their faces. */
     .invitation-opening__photo[src*="/contoh/tigang-sasih/"],
-    .invitation-opening__photo[src*="/contoh/otonan/"] { bottom: 0; height: 112%; top: auto; }
+    .invitation-opening__photo[src*="/contoh/otonan/"],
+    .invitation-opening__photo[src*="/contoh/ulang-tahun/"] { bottom: 0; height: 112%; top: auto; }
+    .invitation-opening__photo[src*="/ulang-tahun/pelangi"] { height: 118%; }
     @endif
     html.invitation-pending,
     html.invitation-pending body { height: 100%; overflow: hidden !important; overscroll-behavior: none; }

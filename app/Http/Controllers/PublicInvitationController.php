@@ -119,7 +119,7 @@ class PublicInvitationController extends Controller
                 'invitation_type' => 'birthday',
                 'celebrant_full_name' => 'Ni Putu Kirana',
                 'celebrant_nickname' => 'Kirana',
-                'celebrant_age' => 7,
+                'celebrant_age' => 1,
                 'host_name' => 'Papa & Mama',
                 'event_title' => 'Hari Bahagia Kirana',
                 'dress_code' => 'Warna pastel',
