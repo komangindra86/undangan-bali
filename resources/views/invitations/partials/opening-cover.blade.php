@@ -12,6 +12,8 @@
         : 'Bapak/Ibu/Saudara/i';
     $openingGuest = $openingGuest !== '' ? Illuminate\Support\Str::limit($openingGuest, 80) : 'Bapak/Ibu/Saudara/i';
     $openingCouple = $invitation->display_name;
+    // Two names on lines of their own, for designs that set them apart; everyone else shows them as one title.
+    $openingSplit = $openingSplit ?? [];
 @endphp
 
 <style>
@@ -117,7 +119,7 @@
         <p class="invitation-opening__eyebrow">{{ $openingTheme }}</p>
         <div class="invitation-opening__center">
             <p class="invitation-opening__label">{{ $invitation->cover_label }}</p>
-            <h1 class="invitation-opening__names" id="invitation-opening-title">{{ $openingCouple }}</h1>
+            <h1 class="invitation-opening__names" id="invitation-opening-title">@forelse ($openingSplit as $openingName)<span>{{ $openingName }}</span>@if (! $loop->last)<i>&amp;</i>@endif @empty{{ $openingCouple }}@endforelse</h1>
             <p class="invitation-opening__date">{{ $invitation->event_date?->translatedFormat('d F Y') }}</p>
         </div>
         <div>

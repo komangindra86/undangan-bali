@@ -35,6 +35,7 @@ class SamplePhotos
         'carik-asri' => 'terasering',
         'ubud-garden' => 'terasering',
         'lamak-prada' => 'taman-teratai',
+        'sutra-senja' => 'taman-teratai',
         'garbha-kencana' => 'bale',
         'padma-sari' => 'teratai',
         'tirta-hening' => 'sawah',
@@ -64,6 +65,9 @@ class SamplePhotos
         'wastra-songket' => 'penjor',
     ];
 
+    /** Designs that fill the screen with each portrait, so they need the whole photo instead of a close-up. */
+    private const WHOLE_PORTRAITS = ['sutra-senja'];
+
     public static function addTo(Invitation $invitation, string $design, string $type): void
     {
         [$path, $photos] = self::GALLERIES[$type];
@@ -72,11 +76,13 @@ class SamplePhotos
         $invitation->gallery_photos = collect([$lead, ...$photos])->unique()
             ->map(fn (string $photo) => $path.$photo.'.webp')->values()->all();
 
+        $whole = in_array($design, self::WHOLE_PORTRAITS, true) ? '-utuh' : '';
+
         // Close-ups for the small portrait frames, where a whole photo would leave the face too small to see.
         match ($type) {
             'wedding' => $invitation->fill([
-                'groom_photo' => self::WEDDING.'mempelai-pria.webp',
-                'bride_photo' => self::WEDDING.'mempelai-wanita.webp',
+                'groom_photo' => self::WEDDING.'mempelai-pria'.$whole.'.webp',
+                'bride_photo' => self::WEDDING.'mempelai-wanita'.$whole.'.webp',
             ]),
             'megedong' => $invitation->fill([
                 'groom_photo' => $path.'calon-ayah.webp',
