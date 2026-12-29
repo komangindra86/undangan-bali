@@ -96,7 +96,8 @@
         .ss-names span + i + span, .ss-names span:last-child { text-align: right; }
         .ss-names i { color: var(--ss-copper); display: block; font: 400 max(30px, calc(var(--ss-name) * .42))/1 var(--ss-display); text-align: center; }
         .ss-hero { padding-bottom: 46px; }
-        .ss-hero::before { background: linear-gradient(180deg, rgba(23, 16, 15, 0) 38%, rgba(23, 16, 15, .5) 60%, rgba(23, 16, 15, .74)); content: ''; inset: 0; position: absolute; z-index: -1; }
+        /* Runs on past the hero and fades out, so no edge shows when it scrolls. */
+        .ss-hero::before { background: linear-gradient(180deg, rgba(23, 16, 15, 0) 30%, rgba(23, 16, 15, .5) 48%, rgba(23, 16, 15, .74) 78%, rgba(23, 16, 15, 0)); content: ''; inset: 0 0 -28vh; position: absolute; z-index: -1; }
         .ss-hero .ss-names { text-shadow: 0 6px 30px rgba(23, 16, 15, .55); }
         .ss-meta { align-items: baseline; display: flex; gap: 14px; justify-content: space-between; margin: 22px 0 18px; }
         .ss-meta p { margin: 0; }
