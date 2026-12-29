@@ -12,3 +12,6 @@
 !templates/bali-heritage/*.jpg
 !templates/pasangan-bali/
 !templates/pasangan-bali/*.webp
+!templates/contoh/
+!templates/contoh/*/
+!templates/contoh/*/*.webp

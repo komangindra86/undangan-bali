@@ -32,7 +32,8 @@
         'sekar-emas' => ['#f3d9a4', 'rgba(60, 32, 24, .58)', '#8f5226', '#4f3530', 'rgba(255, 248, 242, .16)'],
         'wastra-songket' => ['#ecd08a', 'rgba(46, 22, 40, .6)', '#7a3f68', '#3f2a3a', 'rgba(250, 244, 248, .16)'],
     ][$design];
-    $firstPhoto = $invitation->child_photo ?: (collect($invitation->participant_list)->pluck('photo')->filter()->first() ?: ($gallery[0] ?? null));
+    // A sample opens with its whole photo, as the portraits of the sample are close-ups for the small frames.
+    $firstPhoto = ($isPreview ? $gallery[0] ?? null : null) ?: $invitation->child_photo ?: (collect($invitation->participant_list)->pluck('photo')->filter()->first() ?: ($gallery[0] ?? null));
     $coverPhoto = $firstPhoto ? Storage::url($firstPhoto) : null;
     $coverArt = $coverPhoto ? null : 'data:image/svg+xml;base64,'.base64_encode(view('invitations.templates.upacara-anak.covers.'.$design, compact('ornaments', 'parts'))->render());
 @endphp

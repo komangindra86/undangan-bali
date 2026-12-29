@@ -8,7 +8,7 @@ use App\Models\InvitationView;
 use App\Models\WeddingGiftSetting;
 use App\Services\GiftPayoutService;
 use App\Support\GiftFee;
-use App\Support\WeddingSamplePhotos;
+use App\Support\SamplePhotos;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
@@ -114,9 +114,6 @@ class PublicInvitationController extends Controller
             'music_type' => 'none',
             'slug' => 'preview-'.$template->slug,
         ]);
-        if ($template->invitation_type === 'wedding') {
-            WeddingSamplePhotos::addTo($invitation, $template->slug);
-        }
         if ($template->invitation_type === 'birthday') {
             $invitation->fill([
                 'invitation_type' => 'birthday',
@@ -147,9 +144,9 @@ class PublicInvitationController extends Controller
             $ceremony = Invitation::CHILD_CEREMONIES[$template->invitation_type];
             $invitation->fill([
                 'invitation_type' => $template->invitation_type,
-                'child_full_name' => 'I Putu Bagus Aditya',
-                'child_nickname' => 'Bagus',
-                'child_gender' => 'putra',
+                'child_full_name' => 'Ni Putu Kirana Dewi',
+                'child_nickname' => 'Kirana',
+                'child_gender' => 'putri',
                 'child_order' => 'Anak pertama',
                 // The sample ceremony is 12 days away, on the day the child reaches the ceremony's age.
                 'child_birth_date' => now()->addDays(12 - $ceremony['age_days'])->startOfDay(),
@@ -167,16 +164,16 @@ class PublicInvitationController extends Controller
                 'family_mode' => 'single',
                 'participants' => [
                     ['full_name' => 'Ni Luh Kirana Dewi', 'nickname' => 'Kirana', 'gender' => 'putri', 'age' => 19],
-                    ['full_name' => 'I Made Bagus Aditya', 'nickname' => 'Bagus', 'gender' => 'putra', 'age' => 17],
-                    ['full_name' => 'Ni Komang Dewi Lestari', 'nickname' => 'Dewi', 'gender' => 'putri', 'age' => 15],
+                    ['full_name' => 'Ni Komang Dewi Lestari', 'nickname' => 'Dewi', 'gender' => 'putri', 'age' => 17],
                 ],
-                'opening_quote' => 'Atas asung kertha wara nugraha Ida Sang Hyang Widhi Wasa, kami bermaksud melaksanakan upacara Mepandes (potong gigi) putra-putri kami. Merupakan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir memberikan doa restu.',
+                'opening_quote' => 'Atas asung kertha wara nugraha Ida Sang Hyang Widhi Wasa, kami bermaksud melaksanakan upacara Mepandes (potong gigi) kedua putri kami. Merupakan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir memberikan doa restu.',
                 'event_type' => 'Mepandes',
                 'event_date' => now()->addMonth()->startOfDay(),
                 'venue_name' => 'Kediaman Keluarga I Made Wira',
                 'venue_address' => 'Banjar Tegal, Ubud, Gianyar, Bali',
             ]);
         }
+        SamplePhotos::addTo($invitation, $template->slug, $template->invitation_type);
         $invitation->setRelation('template', $template);
         $invitation->setRelation('giftSetting', new WeddingGiftSetting([
             'is_active' => true,
@@ -244,7 +241,7 @@ class PublicInvitationController extends Controller
 
         $invitation->load(['template', 'music', 'giftSetting']);
         // For this page only, never saved.
-        WeddingSamplePhotos::addTo($invitation, $template->slug);
+        SamplePhotos::addTo($invitation, $template->slug, 'wedding');
 
         return view($template->blade_view ?: 'invitations.templates.bali-experience', [
             'invitation' => $invitation,

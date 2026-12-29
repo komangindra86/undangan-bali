@@ -35,8 +35,8 @@ class ChildCeremonyInvitationTest extends TestCase
             $this->get('/preview/templates/'.$slug.'?to=Bli%20Komang')->assertOk()
                 ->assertSee('Buka Undangan')->assertSee('Bli Komang')
                 ->assertSee('Om Swastyastu')->assertSee('Upacara Abulan Pitung Dina')->assertSee('42 Hari')
-                ->assertSee('Putra Wira &amp; Ayu', false)
-                ->assertSee('I Putu Bagus Aditya')->assertSee('Anak pertama')
+                ->assertSee('Putri Wira &amp; Ayu', false)
+                ->assertSee('Ni Putu Kirana Dewi')->assertSee('Anak pertama')
                 ->assertSee('Tanda Kasih')->assertSee('Om Shanti, Shanti, Shanti Om')
                 ->assertDontSee('The Wedding of');
         }
@@ -168,8 +168,8 @@ class ChildCeremonyInvitationTest extends TestCase
         foreach (['nyambutin-kencana', 'tunjung-petak', 'surya-alit', 'tigang-sasih-rare-kencana', 'tigang-sasih-sekar-jepun', 'tigang-sasih-langit-kumara'] as $slug) {
             $this->get('/preview/templates/'.$slug)->assertOk()
                 ->assertSee('Upacara Tigang Sasih')->assertSee('3 Bulanan')
-                ->assertSee('Putra dari Wira &amp; Ayu', false)
-                ->assertSee('I Putu Bagus Aditya')
+                ->assertSee('Putri dari Wira &amp; Ayu', false)
+                ->assertSee('Ni Putu Kirana Dewi')
                 ->assertDontSee('Abulan Pitung Dina');
         }
 
@@ -234,8 +234,8 @@ class ChildCeremonyInvitationTest extends TestCase
             $this->get('/preview/templates/'.$slug)->assertOk()
                 ->assertSee('Upacara Otonan')->assertSee('Otonan Pertama')
                 ->assertSee('upacara Otonan bagi buah hati kami')
-                ->assertSee('Putra dari Wira &amp; Ayu', false)
-                ->assertSee('I Putu Bagus Aditya')
+                ->assertSee('Putri dari Wira &amp; Ayu', false)
+                ->assertSee('Ni Putu Kirana Dewi')
                 ->assertSee('Momen berharga')
                 ->assertDontSee('Tigang Sasih')->assertDontSee('Hari-hari pertama');
         }
@@ -258,10 +258,8 @@ class ChildCeremonyInvitationTest extends TestCase
             'nyambutin-kencana' => 'orn-gebogan', 'tunjung-petak' => 'orn-kolam', 'surya-alit' => 'orn-fajar',
         ];
         foreach ($designs as $slug => $ornament) {
-            // Without a photo the opening cover is the design's own illustration, embedded in the page.
             $this->get('/preview/templates/'.$slug)->assertOk()
                 ->assertSee('ub--'.$slug)->assertSee($ornament)
-                ->assertSee('ub-cover-art')->assertSee('data:image/svg+xml;base64,', false)
                 ->assertSee('Tanda Kasih')->assertSee('Om Shanti, Shanti, Shanti Om');
             foreach (array_diff($designs, [$ornament]) as $other) {
                 $this->get('/preview/templates/'.$slug)->assertDontSee($other);

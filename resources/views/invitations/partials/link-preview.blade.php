@@ -1,12 +1,12 @@
 {{-- What WhatsApp and other apps show when an invitation link is shared. No og:url: apps that open that address instead
-     of the shared one would drop the guest name in ?to=. The picture belongs to the design, never to the family; a wedding design's
-     own sample shows the sample couple, which a real invitation must not. --}}
+     of the shared one would drop the guest name in ?to=. The picture belongs to the design, never to the family; a design's own
+     sample shows the sample family, which a real invitation must not (birthdays have no sample photos yet). --}}
 @php
     $previewOnly = $isPreview ?? false;
     $linkTitle = $previewOnly ? 'Contoh '.$invitation->occasion_title.' - '.$invitation->template->name : $invitation->share_title;
     $linkDescription = $previewOnly ? 'Lihat contoh undangan digital Bali dengan desain '.$invitation->template->name.'.' : $invitation->share_description;
-    $sampleCouple = $previewOnly && $invitation->template->invitation_type === 'wedding' ? 'contoh/' : '';
-    $linkImage = App\Support\SiteLinks::canonical('images/pratinjau/'.$sampleCouple.$invitation->template->slug.'.jpg');
+    $samplePhoto = $previewOnly && $invitation->template->invitation_type !== 'birthday' ? 'contoh/' : '';
+    $linkImage = App\Support\SiteLinks::canonical('images/pratinjau/'.$samplePhoto.$invitation->template->slug.'.jpg');
 @endphp
     <meta name="description" content="{{ $linkDescription }}">
     <meta property="og:type" content="website">

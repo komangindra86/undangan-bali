@@ -16,8 +16,12 @@
 
 <style>
     @if ($isPreview ?? false)
-    /* The sample couple stand full length: keep their faces in every frame, however it crops. */
-    img[src*="/pasangan-bali/"] { object-position: 50% 12% !important; }
+    /* The sample people are shown full length: keep their faces in every frame, however it crops. */
+    img[src*="/templates/pasangan-bali/"],
+    img[src*="/templates/contoh/"] { object-position: 50% 12% !important; }
+    /* The babies lie lower in the picture: lift them so the names do not cover their faces. */
+    .invitation-opening__photo[src*="/contoh/tigang-sasih/"],
+    .invitation-opening__photo[src*="/contoh/otonan/"] { bottom: 0; height: 112%; top: auto; }
     @endif
     html.invitation-pending,
     html.invitation-pending body { height: 100%; overflow: hidden !important; overscroll-behavior: none; }
