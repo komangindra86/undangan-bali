@@ -206,13 +206,13 @@
                 <div class="overflow-x-auto mt-4">
                     <table class="w-full text-sm">
                         <thead class="text-stone-500 text-left">
-                            <tr><th class="py-2 pr-4 font-medium">Halaman</th><th class="py-2 pr-4 font-medium text-right">Dibuka</th><th class="py-2 pr-4 font-medium text-right">Dari undangan</th><th class="py-2 pr-4 font-medium text-right">Lihat contoh</th><th class="py-2 pr-4 font-medium text-right">Ke Google Play</th><th class="py-2 font-medium text-right">Ke WhatsApp</th></tr>
+                            <tr><th class="py-2 pr-4 font-medium">Halaman</th><th class="py-2 pr-4 font-medium text-right">Dibuka</th><th class="py-2 pr-4 font-medium text-right">Dari undangan</th><th class="py-2 pr-4 font-medium text-right">Dari Wariga</th><th class="py-2 pr-4 font-medium text-right">Lihat contoh</th><th class="py-2 pr-4 font-medium text-right">Ke Google Play</th><th class="py-2 font-medium text-right">Ke WhatsApp</th></tr>
                         </thead>
                         <tbody>
                             @foreach ($siteVisits as $page => $actions)
                                 <tr class="border-t border-stone-800">
                                     <td class="py-2 pr-4">{{ config('upacara')[$page]['name'] ?? ['beranda' => 'Beranda', 'template' => 'Semua template'][$page] ?? (str_starts_with($page, 'kata-') ? 'Contoh kata: '.(config('kata_undangan')[substr($page, 5)]['name'] ?? $page) : $page) }}</td>
-                                    @foreach (['lihat', 'tamu', 'contoh', 'aplikasi', 'whatsapp'] as $action)
+                                    @foreach (['lihat', 'tamu', 'wariga', 'contoh', 'aplikasi', 'whatsapp'] as $action)
                                         <td class="py-2 pr-4 last:pr-0 text-right tabular-nums">{{ number_format($actions->get($action, 0), 0, ',', '.') }}</td>
                                     @endforeach
                                 </tr>

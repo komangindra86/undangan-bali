@@ -10,7 +10,7 @@ class SiteEvent extends Model
 {
     /** lihat: the page was opened; aplikasi: went to Google Play; whatsapp: started an order; contoh: opened a preview; tamu: came from the
      *  line at the bottom of an invitation. */
-    public const ACTIONS = ['lihat', 'aplikasi', 'whatsapp', 'contoh', 'tamu'];
+    public const ACTIONS = ['lihat', 'aplikasi', 'whatsapp', 'contoh', 'tamu', 'wariga'];
 
     public $timestamps = false;
 

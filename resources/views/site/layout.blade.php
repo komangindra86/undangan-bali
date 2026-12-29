@@ -104,7 +104,8 @@
                 navigator.sendBeacon(@json(route('site.event', absolute: false)), data);
             };
             count('lihat');
-            if (new URLSearchParams(location.search).get('dari') === 'undangan') count('tamu');
+            const source = { undangan: 'tamu', wariga: 'wariga' }[new URLSearchParams(location.search).get('dari')];
+            if (source) count(source);
             document.addEventListener('click', (event) => {
                 const link = event.target.closest('[data-klik]');
                 if (link) count(link.dataset.klik, link.dataset.template);

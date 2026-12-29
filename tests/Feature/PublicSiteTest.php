@@ -133,6 +133,17 @@ class PublicSiteTest extends TestCase
         $this->assertDatabaseHas('site_events', ['action' => 'tamu', 'page' => 'pernikahan', 'total' => 1]);
     }
 
+    public function test_visits_from_the_wariga_app_are_counted_apart(): void
+    {
+        foreach (['/template' => 'template', '/undangan/pernikahan' => 'pernikahan', '/undangan/mepandes' => 'mepandes'] as $path => $page) {
+            $this->get($path.'?dari=wariga')->assertOk()->assertSee("wariga: 'wariga'", false);
+            $this->withHeader('User-Agent', self::PHONE)->post('/kunjungan', ['action' => 'wariga', 'page' => $page])->assertNoContent();
+            $this->assertDatabaseHas('site_events', ['action' => 'wariga', 'page' => $page, 'total' => 1]);
+        }
+
+        $this->actingAs(User::factory()->create(['role' => 'admin']), 'web')->get('/admin')->assertOk()->assertSee('Dari Wariga');
+    }
+
     public function test_visits_and_clicks_are_counted_per_day_and_shown_to_the_admin(): void
     {
         $send = fn (array $data, string $agent = self::PHONE) => $this->withHeader('User-Agent', $agent)->post('/kunjungan', $data);
