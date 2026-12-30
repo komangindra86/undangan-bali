@@ -22,7 +22,7 @@
         @endif
         <h3>{{ $template->name }}</h3>
         @if ($template->is_premium)
-            <p>Mulai {{ SiteLinks::priceFrom() }}, kami yang mengerjakan</p>
+            <p>Mulai {{ SiteLinks::priceFrom($template->slug) }}, kami yang mengerjakan</p>
         @else
             <p class="{{ $orderUrl ? 'not-apple' : '' }}">Rp0, buat sendiri di aplikasi</p>
             @if ($orderUrl)

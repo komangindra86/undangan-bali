@@ -81,6 +81,8 @@ return [
         'whatsapp_number' => env('CUSTOM_INVITATION_WHATSAPP'),
         // The "mulai" price shown on the public site for orders made by us.
         'price_from' => (int) env('CUSTOM_INVITATION_PRICE_FROM', 150000),
+        // Premium designs with a price of their own, by template slug. The others use price_from.
+        'design_prices' => ['sutra-senja' => 200000],
     ],
 
 ];

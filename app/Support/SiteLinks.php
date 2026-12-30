@@ -31,9 +31,12 @@ class SiteLinks
             .'. Mohon informasi harga dan proses pengerjaannya.';
     }
 
-    public static function priceFrom(): string
+    /** The lowest price for an order made by us, or for one premium design when its slug is given. */
+    public static function priceFrom(?string $design = null): string
     {
-        return 'Rp'.number_format((int) config('services.custom_invitation.price_from'), 0, ',', '.');
+        $price = config('services.custom_invitation.design_prices')[$design ?? ''] ?? config('services.custom_invitation.price_from');
+
+        return 'Rp'.number_format((int) $price, 0, ',', '.');
     }
 
     public static function canonical(string $path = ''): string

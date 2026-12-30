@@ -64,6 +64,17 @@ class PublicSiteTest extends TestCase
             ->assertSee('data-klik="whatsapp" data-template="wiwaha-agung"', false);
     }
 
+    public function test_sutra_senja_has_its_own_price(): void
+    {
+        foreach (['/template', '/undangan/pernikahan'] as $path) {
+            $html = $this->get($path)->assertOk()->getContent();
+
+            $this->assertSame(1, substr_count($html, 'Mulai Rp200.000, kami yang mengerjakan'));
+            $this->assertMatchesRegularExpression('#<h3>Sutra Senja</h3>\s*<p>Mulai Rp200\.000#', $html);
+            $this->assertMatchesRegularExpression('#<h3>Wiwaha Agung</h3>\s*<p>Mulai Rp150\.000#', $html);
+        }
+    }
+
     public function test_paid_buttons_disappear_without_a_whatsapp_number(): void
     {
         config()->set('services.custom_invitation.whatsapp_number', null);
